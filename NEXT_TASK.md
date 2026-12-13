@@ -1,25 +1,26 @@
 # NEXT_TASK
 
-## Current handoff note: Core/Alchemy 1.1.4 version bump
+## Current handoff note: Core 1.1.5 version bump
 
-On 2026-06-30 the Core and Alchemy modules were bumped to `1.1.4` while Cuisine intentionally remains `1.1.3`. The detailed report is `docs/reports/VERSION_BUMP_CORE_ALCHEMY_1_1_4_20260630.md`.
+On 2026-12-13 Core alone was bumped from `1.1.4` to `1.1.5` for the visual nutrition settings GUI merged in PR #2. Alchemy remains `1.1.4` with its existing Core minimum `>=1.1.4`; Cuisine remains `1.1.3`. The detailed report is `docs/reports/VERSION_BUMP_CORE_1_1_5_20261213.md`.
 
 Completed in this pass:
 
-- Core `herbcraft`: `1.1.3` -> `1.1.4`;
-- Alchemy `herbcraft_alchemy`: `1.1.3` -> `1.1.4`;
-- Alchemy dependency on Core: `>=1.1.4`;
+- Core `herbcraft`: `1.1.4` -> `1.1.5`;
+- Alchemy `herbcraft_alchemy`: remains `1.1.4`, no Alchemy feature/version change;
 - Cuisine `herbcraft_cuisine`: remains `1.1.3`;
-- built-jar verifier now supports per-module version expectations;
-- current release-facing docs and source archive were refreshed.
+- Gradle now declares per-module versions explicitly; Core metadata, JAR expectations, version validation, and current Core release-facing documentation are updated.
 
-This was a version/documentation/package pass only. No intentional gameplay, JSON balance, recipe, trade, loot, advancement, lang, texture, or model behavior changed.
+The Core version metadata bump itself does not change gameplay/data behavior. The existing Alchemy minimum Core dependency remains `>=1.1.4`, so it permits Core `1.1.5` without an Alchemy release bump.
 
-### Client-only follow-up
+### Validation and follow-up
 
-1. Boot with the refreshed jars and confirm the mod list shows Core `1.1.4`, Alchemy `1.1.4`, and Cuisine `1.1.3`.
-2. Confirm Alchemy accepts Core `1.1.4` and Cuisine still works against Core `1.1.4`.
-3. Continue the already pending gameplay/client checks from the previous Alchemy trade/loot/potion-arrow and JEI/REI work.
+- Full source/resource validation suite and module-version consistency — PASS.
+- Fabric metadata/language JSON parsing and `git diff --check` — PASS.
+- Source-only archive `release_output/herbcraft_test_20260614_review/herbcraft-source-current-20260614.zip` was refreshed; no release JARs are staged.
+- Java 25 build and built-JAR verification remain outstanding because this workspace has no Java executable or built JARs.
+- In-game, verify the Mod Menu Config entry and `Open Nutrition Settings` key, and that server operators can toggle nutrition while non-operators remain read-only.
+- After Java 25 is available, build all modules and verify Core `1.1.5`, Alchemy `1.1.4`, and Cuisine `1.1.3` metadata and compatibility.
 
 ## Current handoff note: Alchemy trade/loot/potion-arrow adaptation implemented
 
@@ -449,5 +450,5 @@ Hardcore mod direction (confirmed by author):
 - Validators in `CURRENT_BASELINE.md` pass, including `python3 scripts/validate_raw_herb_food_balance.py`.
 - Client sanity pass has no visible blocker.
 - Any new report is included in `herbcraft-source-current-20260614.zip`.
-- `release_output/herbcraft_test_20260614_review/` contains current Core/Alchemy `1.1.4` jars, Cuisine `1.1.3` jar, and source zip, with the source zip still named `herbcraft-source-current-20260614.zip`.
+- `release_output/herbcraft_test_20260614_review/` is expected to contain Core `1.1.5`, Alchemy `1.1.4`, and Cuisine `1.1.3` jars, and source zip, with the source zip still named `herbcraft-source-current-20260614.zip`.
 - `CURRENT_BASELINE.md` is updated after any further modifying turn.

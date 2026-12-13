@@ -1,7 +1,7 @@
 # Herbcraft Documentation Index
 
-Status: current documentation map for the packaged Core/Alchemy `1.1.4` source line; Cuisine remains `1.1.3`.  
-Last updated: 2026-06-30
+Status: current documentation map for Core `1.1.5`, Alchemy `1.1.4`, and Cuisine `1.1.3`.
+Last updated: 2026-12-13
 
 Use this file to avoid treating historical design notes as the current source of truth.
 
@@ -28,10 +28,10 @@ CHANGELOG.md
 docs/DATA_DRIVEN_ARCHITECTURE.md
 docs/EXTENDING_HERBCRAFT.md
 docs/AI_COLLABORATION_GUIDE.md
-docs/ADDON_AUTHOR_QUICKSTART_1_1_4.md
+docs/ADDON_AUTHOR_QUICKSTART_1_1_5.md
 docs/HERBCRAFT_FULL_SYSTEM_WIKI_1_1_3.md
 docs/wiki/README.md
-docs/JSON_EXTENSION_SPEC_1_1_4.md
+docs/JSON_EXTENSION_SPEC_1_1_5.md
 docs/EXTERNAL_EXTENSION_SPEC_DRAFT.md
 docs/PUBLIC_EXTENSION_API_DESIGN.md
 reference_cache/26_1_porting_notes.md
@@ -45,11 +45,11 @@ Current user request > current source > current documentation > older memory or 
 
 ## 2. Current release/upload copy
 
-Use these for current Core/Alchemy `1.1.4` platform descriptions and version changelogs:
+Use these for the current Core `1.1.5` release descriptions and version changelogs:
 
 ```text
-docs/RELEASE_PAGE_COPY_1.1.4.md        # Modrinth / CurseForge, English first
-docs/MCMOD_RELEASE_COPY_1.1.4.md       # MC百科 / MCMOD, Chinese community copy
+docs/RELEASE_PAGE_COPY_1.1.5.md        # Modrinth / CurseForge, English first
+docs/MCMOD_RELEASE_COPY_1.1.5.md       # MC百科 / MCMOD, Chinese community copy
 ```
 
 ## 3. Current implementation reports / design references
@@ -57,6 +57,7 @@ docs/MCMOD_RELEASE_COPY_1.1.4.md       # MC百科 / MCMOD, Chinese community cop
 These reports describe implemented or recently tuned systems that are part of the current working tree:
 
 ```text
+docs/reports/VERSION_BUMP_CORE_1_1_5_20261213.md
 docs/reports/ALCHEMY_TRADE_LOOT_ARROW_ADAPTATION_20260630.md
 docs/reports/ALCHEMY_ADVANCEMENT_AND_SYNC_AUDIT_20260630.md
 docs/reports/ALCHEMY_VIEWER_COMPONENT_MATCHING_FIXES_20260630.md
@@ -124,8 +125,8 @@ Current key facts from these reports:
 - Current sandbox environment setup and validator-location refresh are recorded in `docs/reports/ENVIRONMENT_SETUP_AND_VALIDATOR_REFRESH_20260629.md`; the full build and validator suite pass after updating validators to the split bootstrap/nutrition/HerbalChapter source layout.
 - Weapon coating JEI/REI visibility is tracked in `docs/reports/COATING_RECIPE_DISPLAY_BUGFIX_20260629.md`; Alchemy now includes explicit optional JEI and REI plugins for coating smithing displays, guarded by `scripts/validate_coating_viewer_plugins.py`.
 - P4.1-P4.5 are complete for the read/event extension boundary: JSON spec, read-only Java API, observational event API, examples, validators, and readiness report. Write/registration APIs remain deferred.
-- Full system Wiki draft `docs/HERBCRAFT_FULL_SYSTEM_WIKI_1_1_3.md` remains mechanism-valid for the version-only Core/Alchemy `1.1.4` bump; it explains Codex, 食材录, 药食志, raw herb eating, 药性回旋, 性味/五味/特质/气机/七情, nutrition, Cuisine, Alchemy, compatibility, and extension boundaries.
-- AI/developer handoff prompt guide is `docs/AI_COLLABORATION_GUIDE.md`; addon author quickstart is `docs/ADDON_AUTHOR_QUICKSTART_1_1_4.md`; canonical future Wiki source lives under `docs/wiki/`.
+- Full system Wiki draft `docs/HERBCRAFT_FULL_SYSTEM_WIKI_1_1_3.md` remains mechanism-valid for current Core `1.1.5` / Alchemy `1.1.4`; it explains Codex, 食材录, 药食志, raw herb eating, 药性回旋, 性味/五味/特质/气机/七情, nutrition, Cuisine, Alchemy, compatibility, and extension boundaries.
+- AI/developer handoff prompt guide is `docs/AI_COLLABORATION_GUIDE.md`; addon author quickstart is `docs/ADDON_AUTHOR_QUICKSTART_1_1_5.md`; canonical future Wiki source lives under `docs/wiki/`.
 - P4 datapack runtime verification report is `docs/reports/DATAPACK_RUNTIME_COMPAT_VERIFICATION_20260617.md`; test datapack zip is `release_output/herbcraft_test_20260614_review/herbcraft-p4-runtime-test-datapack-20260617.zip`.
 - UI review and Hardcore Nutrition addon direction discussion is `docs/reports/UI_REVIEW_AND_HARDCORE_NUTRITION_ADDON_DISCUSSION_20260617.md`; covers Codex, Nutrition Panel, tooltips, Jade stability (no P0 blockers), and a two-phase addon architecture recommendation (Tier A data-only with 1.1.3, Tier B dynamic dimensions with Core 1.2.0).
 - Deep UI data-driven architecture and hardcore mod positioning discussion is `docs/reports/UI_DATADRIVEN_AND_HARDCORE_MOD_DEEP_DISCUSSION_20260617.md`; covers three-layer data-driven UI plan, pixel-level Codex beautification spec with texture requirements, hardcore mod Mode B (independent core + bridge) recommendation, health slider concept, seasonal herb interaction, and 6 open design questions.

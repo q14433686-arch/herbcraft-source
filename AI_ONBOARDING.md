@@ -61,20 +61,20 @@ JAVA_HOME=/tmp/herbcraft-jdk25/jdk-25 ./gradlew build --rerun-tasks
 
 ## Output/baseline convention
 
-The current local test/release baseline is kept under:
+When locally built and verified, stage release artifacts under:
 
 ```text
 release_output/herbcraft_test_20260614_review/
 ```
 
-It should contain exactly the current useful local release set:
+Expected filenames:
 
-- `herbcraft-1.1.4.jar`
+- `herbcraft-1.1.5.jar`
 - `herbcraft-alchemy-1.1.4.jar`
 - `herbcraft-cuisine-1.1.3.jar`
 - `herbcraft-source-current-20260614.zip`
 
-`release_output/` is local/publishing-only and git-ignored. Public jars should be uploaded via GitHub Releases, not committed to the source repository. Keep only one current baseline unless the author explicitly asks for N/N-1 retention.
+This workspace has no staged release JARs; the source-only archive is refreshed, while the Java 25 build and built-JAR verification remain pending. `release_output/` is local/publishing-only and git-ignored. Public jars should be uploaded via GitHub Releases, not committed to the source repository. Keep only one current baseline unless the author explicitly asks for N/N-1 retention.
 
 ## Three design philosophies
 

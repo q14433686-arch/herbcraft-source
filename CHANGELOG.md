@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026-12-13 Core 1.1.5 version bump
+
+### Changed
+
+- Bumped Core (`herbcraft`) from `1.1.4` to `1.1.5` for the visual nutrition settings GUI merged in PR #2.
+- Alchemy remains `1.1.4` with its existing Core minimum `>=1.1.4`; Cuisine remains `1.1.3`.
+- Updated per-module Gradle versions, Core metadata/JAR expectations, version validation, and current Core release-facing documentation.
+- No additional gameplay or data behavior changed in this version-number pass.
+
+### Validation
+
+- Source/resource validation suite and module-version consistency — PASS.
+- Fabric metadata/language JSON parsing and `git diff --check` — PASS.
+- Java 25 build and built-JAR verification — not run; this environment has no Java executable.
+
 ## 2026-12-13 In-game nutrition configuration
 
 ### Added
