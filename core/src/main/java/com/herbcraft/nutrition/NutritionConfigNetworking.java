@@ -1,5 +1,6 @@
 package com.herbcraft.nutrition;
 
+import com.herbcraft.HerbcraftConfig;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
