@@ -4,7 +4,7 @@ This is the short authoritative anchor for the current Herbcraft working state. 
 
 ## CI follow-up — 2026-12-13
 
-First 26.3 sync CI compile failed because the new nutrition config key used the removed `KEYSYM` input type. Use the 26.3 `KEYBOARD` type, matching the existing nutrition key. Compile, full build and dedicated-server smoke passed at `fddb746`; built-artifact CI then failed on recoloured bottle pixels. Restored shared bottle pixels in the five 26.3 essence textures and corrected the validator cache paths to 26.3. Full CI rerun is pending. Client interaction and Mod Menu still require manual testing.
+First 26.3 sync CI compile failed because the new nutrition config key used the removed `KEYSYM` input type. Use the 26.3 `KEYBOARD` type, matching the existing nutrition key. Compile, full build and dedicated-server smoke passed at `fddb746`; built-artifact CI then failed on recoloured bottle pixels. Restored shared bottle pixels in the five 26.3 essence textures and corrected the validator cache paths to 26.3. At `b9e3bbe`, full CI (including built-artifact validators), build, compile-check and all three dedicated-server smoke tests passed. Client interaction and Mod Menu still require manual testing.
 
 ## Latest source-change note — 2026-12-13: sync 26.2 into 26.3
 
@@ -12,9 +12,9 @@ Merged 26.2 through `9af35b4`: Core 1.1.5, optional nutrition settings and GUI,
 external nature guard, validators and CI. Retained Minecraft 26.3, Fabric API
 0.162.0+26.3, 26.3 content and input APIs. The Mod Menu dependency imported from
 26.2 and all new functionality still require a 26.3 compile and runtime/client
-validation; prior 26.3 CI results below predate this sync. Source/resource CI
-checks and version consistency passed locally; no Java is installed here, so
-Gradle build and runtime checks could not be run. For the upstream
+validation; historical 26.3 CI results below predate this sync. CI for `b9e3bbe`
+passed compilation, full build, built-artifact validators and server smoke tests.
+For the upstream
 26.2 sync history see `docs/reports/SYNC_MAINLINE_1_1_5_INTO_26_2_20261213.md`.
 
 ## Latest source-change note — 2026-10-13 session `arena/dcbd25af` (26.3 follow-up)
