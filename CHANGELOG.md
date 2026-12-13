@@ -4,10 +4,11 @@
 
 ### Added
 
-- Added operator commands `/herbcraft config nutrition`, `/herbcraft config nutrition on`, and `/herbcraft config nutrition off` for status and runtime changes.
-- Config changes are written through a flushed temporary file and atomic replacement where supported; unrelated JSON keys are preserved, malformed files are left untouched, and failed writes do not change the live setting.
-- Toggling the server setting immediately refreshes effects/modifiers and syncs every online player. Disabling nutrition preserves player values even through deaths while disabled.
-- Extended the optional-nutrition validator to check in-game command registration, persistence ordering, corruption safety, and online-player synchronization.
+- Added a visual Nutrition Gameplay Settings screen, registered as Herbcraft's Config screen in optional Mod Menu and available in-game through the rebindable `Open Nutrition Settings` key (default `K`). It displays the server's current status, permission state, and Enable/Disable action.
+- Added server-authoritative config query/update payloads. The server validates operator permission, persists accepted changes, refreshes every online player's effects and nutrition sync, and broadcasts the new setting to all clients.
+- Kept `/herbcraft config nutrition [on|off]` as a fallback. Config changes use a flushed temporary file and atomic replacement where supported; unrelated JSON keys are preserved, malformed files are left untouched, and failed writes do not change the live setting.
+- Disabling nutrition preserves player values even through deaths while disabled.
+- Extended the optional-nutrition validator to check the visual entrypoints, permission checks, server-authoritative networking, persistence ordering, corruption safety, and online-player synchronization.
 
 ## 2026-12-13 Optional nutrition gameplay
 

@@ -7,6 +7,9 @@ import com.herbcraft.knowledge.KnowledgeSyncPayload;
 import com.herbcraft.knowledge.OpenCodexPayload;
 import com.herbcraft.nutrition.NutritionSyncPayload;
 import com.herbcraft.nutrition.client.NutritionClientCache;
+import com.herbcraft.nutrition.client.NutritionConfigClientNetworking;
+import com.herbcraft.nutrition.client.NutritionConfigClientState;
+import com.herbcraft.nutrition.client.NutritionConfigScreen;
 import com.herbcraft.nutrition.client.NutritionItemTooltips;
 import com.herbcraft.nutrition.client.NutritionPanelScreen;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -34,11 +37,18 @@ public final class HerbcraftCoreClient implements ClientModInitializer {
       GLFW.GLFW_KEY_N,
       HERBCRAFT_CATEGORY
    );
+   private static final KeyMapping OPEN_NUTRITION_CONFIG = new KeyMapping(
+      "key.herbcraft.open_nutrition_config",
+      InputConstants.Type.KEYSYM,
+      GLFW.GLFW_KEY_K,
+      HERBCRAFT_CATEGORY
+   );
 
    public void onInitializeClient() {
       CodexClientTooltips.register();
       HerbNatureItemTooltips.register();
       NutritionItemTooltips.register();
+      NutritionConfigClientNetworking.registerReceiver();
       ClientPlayNetworking.registerGlobalReceiver(CodexSnapshotPayload.TYPE, (payload, context) -> {
          CodexClientState.setLatestSnapshot(payload);
          if (context.client().screen instanceof CodexScreen codexScreen) {
@@ -62,15 +72,18 @@ public final class HerbcraftCoreClient implements ClientModInitializer {
             context.client().setScreen(null);
          }
       });
+      ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> NutritionConfigClientNetworking.requestState());
       ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
          CodexScreen.clearClientSessionState();
          CodexClientState.clear();
          NutritionClientCache.clear();
-         if (client.screen instanceof NutritionPanelScreen) {
+         NutritionConfigClientState.reset();
+         if (client.screen instanceof NutritionPanelScreen || client.screen instanceof NutritionConfigScreen) {
             client.setScreen(null);
          }
       });
       KeyMappingHelper.registerKeyMapping(OPEN_NUTRITION);
+      KeyMappingHelper.registerKeyMapping(OPEN_NUTRITION_CONFIG);
       // Reload UI themes when resource packs change
       ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(
          new SimpleSynchronousResourceReloadListener() {
@@ -86,6 +99,13 @@ public final class HerbcraftCoreClient implements ClientModInitializer {
          }
       );
       ClientTickEvents.END_CLIENT_TICK.register(client -> {
+         while (OPEN_NUTRITION_CONFIG.consumeClick()) {
+            if (client.screen instanceof NutritionConfigScreen) {
+               client.setScreen(null);
+            } else if (client.screen == null) {
+               client.setScreen(new NutritionConfigScreen(null));
+            }
+         }
          while (OPEN_NUTRITION.consumeClick()) {
             if (!NutritionClientCache.isEnabled()) {
                continue;

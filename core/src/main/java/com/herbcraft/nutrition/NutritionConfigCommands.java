@@ -4,6 +4,7 @@ import com.herbcraft.HerbcraftConfig;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 /** In-game, server-authoritative nutrition configuration commands. */
@@ -26,16 +27,9 @@ public final class NutritionConfigCommands {
    }
 
    public static int set(CommandContext<CommandSourceStack> context, boolean enabled) {
-      boolean wasEnabled = HerbcraftConfig.nutritionEnabled();
-      if (!HerbcraftConfig.setNutritionEnabled(enabled)) {
+      if (!applySetting(context.getSource().getServer(), enabled)) {
          context.getSource().sendFailure(Component.translatable("command.herbcraft.config.nutrition.save_failed"));
          return 0;
-      }
-
-      if (wasEnabled != enabled) {
-         for (ServerPlayer player : context.getSource().getServer().getPlayerList().getPlayers()) {
-            NutritionRuntimeService.onConfigChanged(player);
-         }
       }
 
       context.getSource().sendSuccess(
@@ -45,5 +39,27 @@ public final class NutritionConfigCommands {
          true
       );
       return 1;
+   }
+
+   /** Persists a setting change, refreshes every online player, and broadcasts the authoritative state. */
+   public static boolean applySetting(MinecraftServer server, boolean enabled) {
+      boolean changed = HerbcraftConfig.nutritionEnabled() != enabled;
+      if (!HerbcraftConfig.setNutritionEnabled(enabled)) {
+         return false;
+      }
+
+      if (changed) {
+         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            NutritionRuntimeService.onConfigChanged(player);
+         }
+         NutritionConfigNetworking.broadcastState(server);
+      }
+      return true;
+   }
+
+   /** Uses the same permission predicate as the in-game configuration command. */
+   public static boolean mayConfigure(ServerPlayer player) {
+      return net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)
+         .test(player.createCommandSourceStack());
    }
 }
