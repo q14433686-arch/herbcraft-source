@@ -1,5 +1,67 @@
 # CHANGELOG
 
+## 2026-12-13 Mainline Core 1.1.5 sync into the Minecraft 26.2 line
+
+### Changed
+
+- Merged `herbcraft-source-26.1.2` (PR #1, #2, #3) into the Minecraft `26.2` line while keeping the 26.2 toolchain: Minecraft `26.2`, Fabric API `0.155.2+26.2`, Loom `1.17-SNAPSHOT`, Jade `26.2.1+fabric`.
+- Core `herbcraft` `1.1.4` -> `1.1.5`; Alchemy remains `1.1.4` (Core minimum `>=1.1.4`); Cuisine remains `1.1.3`.
+- Ported the optional, default-off nutrition gameplay config (`config/herbcraft.json`, `enable_nutrition_system`).
+- Ported the server-authoritative visual nutrition settings screen (optional Mod Menu entry, rebindable `K` key, `/herbcraft config nutrition` fallback).
+- Ported the external herb-nature guard that skips entries whose item id is not registered.
+- Ported the Java 25 CI workflow (`.github/workflows/ci.yml`), `scripts/run_ci_checks.sh`, `scripts/check_module_versions.py`, `scripts/ci_validation_utils.py`, and `scripts/requirements-ci.txt`.
+- Re-applied the 26.2 `Minecraft.gui` screen API to the newly merged client code (`gui.screen()` / `gui.setScreen(...)`); GLFW key constants were kept because 26.2 still ships GLFW.
+
+### Validation
+
+- `scripts/check_module_versions.py` — PASS.
+- `bash scripts/run_ci_checks.sh --source` — see report.
+- Java 25 Gradle build — not runnable in this sandbox; CI covers it.
+
+### Reports
+
+- `docs/reports/SYNC_MAINLINE_1_1_5_INTO_26_2_20261213.md`.
+
+## 2026-12-13 Core 1.1.5 version bump
+
+### Changed
+
+- Bumped Core (`herbcraft`) from `1.1.4` to `1.1.5` for the visual nutrition settings GUI merged in PR #2.
+- Alchemy remains `1.1.4` with its existing Core minimum `>=1.1.4`; Cuisine remains `1.1.3`.
+- Updated per-module Gradle versions, Core metadata/JAR expectations, version validation, and current Core release-facing documentation.
+- No additional gameplay or data behavior changed in this version-number pass.
+
+### Validation
+
+- Source/resource validation suite and module-version consistency — PASS.
+- Fabric metadata/language JSON parsing and `git diff --check` — PASS.
+- Java 25 build and built-JAR verification — not run; this environment has no Java executable.
+
+## 2026-12-13 In-game nutrition configuration
+
+### Added
+
+- Added a visual Nutrition Gameplay Settings screen, registered as Herbcraft's Config screen in optional Mod Menu and available in-game through the rebindable `Open Nutrition Settings` key (default `K`). It displays the server's current status, permission state, and Enable/Disable action.
+- Added server-authoritative config query/update payloads. The server validates operator permission, persists accepted changes, refreshes every online player's effects and nutrition sync, and broadcasts the new setting to all clients.
+- Kept `/herbcraft config nutrition [on|off]` as a fallback. Config changes use a flushed temporary file and atomic replacement where supported; unrelated JSON keys are preserved, malformed files are left untouched, and failed writes do not change the live setting.
+- Disabling nutrition preserves player values even through deaths while disabled.
+- Extended the optional-nutrition validator to check the visual entrypoints, permission checks, server-authoritative networking, persistence ordering, corruption safety, and online-player synchronization.
+
+## 2026-12-13 Optional nutrition gameplay
+
+### Changed
+
+- Added the Core config `config/herbcraft.json` with `enable_nutrition_system: false` by default. The server setting is synchronized to clients.
+- Disabled nutrition gameplay now skips player nutrition changes/decay and effect evaluation, clears lingering Herbcraft nutrition effects/modifiers on login, and blocks the nutrition panel/debug commands. Food knowledge discovery and static nutrition profiles remain available.
+- Updated the Codex/guide copy to explain that long-term nutrition effects and the `[N]` panel are available only when enabled.
+- Added `scripts/validate_optional_nutrition_system.py`.
+
+### Validation
+
+- Optional nutrition, nutrition split/correction, cuisine immunity isolation, externalized data, external extension, language parity, and `git diff --check` validators — PASS.
+- Nutrition effects phase 8 validator — PASS.
+- Gradle compile was attempted but could not run because this sandbox has no Java/JDK installed.
+
 ## 2026-10-14 Minecraft 26.3 Fabric port
 
 ### Added

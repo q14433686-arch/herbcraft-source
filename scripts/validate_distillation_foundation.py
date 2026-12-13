@@ -3,6 +3,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
@@ -63,7 +64,7 @@ for lang in ['en_us','zh_cn']:
 verify=read('scripts/verify_built_jars.py')
 for token in ['DistillationRules.class','DistillationRecipe.class','distillation_rules.json','distilled_essence.png']:
     require(token in verify, f'verify_built_jars should check {token}')
-jar=ROOT/'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar=built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z: names=set(z.namelist())
     for n in ['com/herbcraft/alchemy/distillation/DistillationRules.class','com/herbcraft/alchemy/distillation/DistillationRecipe.class','data/herbcraft_alchemy/distillation_rules.json','assets/herbcraft/textures/item/distilled_essence.png']:

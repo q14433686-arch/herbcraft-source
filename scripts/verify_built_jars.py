@@ -2,7 +2,7 @@
 import json, struct, sys, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-CORE_VERSION = '1.1.4'
+CORE_VERSION = '1.1.5'
 ALCHEMY_VERSION = '1.1.4'
 CUISINE_VERSION = '1.1.3'
 JARS = {
@@ -11,10 +11,21 @@ JARS = {
         'version': CORE_VERSION,
         'classes': [
             'com/herbcraft/Herbcraft.class',
+            'com/herbcraft/HerbcraftConfig.class',
             'com/herbcraft/knowledge/client/HerbcraftCoreClient.class',
             'com/herbcraft/effect/HerbcraftMobEffects.class',
             'com/herbcraft/effect/NutritionEffectRules.class',
             'com/herbcraft/nutrition/NutritionDebugCommands.class',
+            'com/herbcraft/nutrition/NutritionConfigCommands.class',
+            'com/herbcraft/nutrition/NutritionConfigNetworking.class',
+            'com/herbcraft/nutrition/NutritionConfigRequestPayload.class',
+            'com/herbcraft/nutrition/NutritionConfigSyncPayload.class',
+            'com/herbcraft/nutrition/NutritionSyncPayload.class',
+            'com/herbcraft/nutrition/client/NutritionClientCache.class',
+            'com/herbcraft/nutrition/client/NutritionConfigClientNetworking.class',
+            'com/herbcraft/nutrition/client/NutritionConfigClientState.class',
+            'com/herbcraft/nutrition/client/NutritionConfigScreen.class',
+            'com/herbcraft/compat/modmenu/HerbcraftModMenu.class',
             'com/herbcraft/knowledge/CodexGuideRegistry.class',
             'com/herbcraft/guide/GuideHintManager.class',
             'com/herbcraft/knowledge/IngredientsChapter.class',
@@ -186,8 +197,16 @@ for rel, spec in JARS.items():
             errs.append(f'{rel}: version {mod.get("version")} != {spec["version"]}')
         for dep in ['fabricloader','minecraft','java','fabric-api']:
             if dep not in mod.get('depends',{}): errs.append(f'{rel}: missing dep {dep}')
+        if spec['id'] == 'herbcraft':
+            modmenu_entrypoints = mod.get('entrypoints', {}).get('modmenu', [])
+            if 'com.herbcraft.compat.modmenu.HerbcraftModMenu' not in modmenu_entrypoints:
+                errs.append(f'{rel}: missing optional Mod Menu config entrypoint')
+            if 'modmenu' in mod.get('depends', {}):
+                errs.append(f'{rel}: Mod Menu must remain optional')
+            if 'modmenu' not in mod.get('suggests', {}):
+                errs.append(f'{rel}: missing optional Mod Menu suggestion')
         if spec['id'] == 'herbcraft_alchemy':
-            expected_core_dep = f'>={CORE_VERSION}'
+            expected_core_dep = '>=1.1.4'
             if mod.get('depends',{}).get('herbcraft') != expected_core_dep:
                 errs.append(f'{rel}: alchemy must depend on herbcraft {expected_core_dep}')
         if spec['id'] == 'herbcraft_cuisine':

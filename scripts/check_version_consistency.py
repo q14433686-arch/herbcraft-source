@@ -20,6 +20,7 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from check_module_versions import BUILD_VERSION_PATTERN
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("core", "alchemy", "cuisine")
@@ -88,16 +89,16 @@ def main() -> int:
 
     # ---------- build.gradle 模块版本 ----------
     build_gradle = read("build.gradle")
-    m = re.search(r"version\s*=\s*project\.name\s*==\s*'cuisine'\s*\?\s*'([^']+)'\s*:\s*'([^']+)'", build_gradle)
+    m = BUILD_VERSION_PATTERN.search(build_gradle)
     if m:
-        cuisine_version, default_version = m.group(1), m.group(2)
-        ok(f"build.gradle: cuisine={cuisine_version}, 其余模块={default_version}")
+        versions = dict(zip(MODULES, m.groups()))
+        ok(f"build.gradle: {versions}")
     else:
-        cuisine_version = default_version = ""
-        fail("build.gradle 中找不到 version = project.name == 'cuisine' ? '...' : '...' 声明")
+        versions = dict.fromkeys(MODULES, "")
+        fail("build.gradle 中找不到模块版本映射")
 
     def module_version(module: str) -> str:
-        return cuisine_version if module == "cuisine" else default_version
+        return versions[module]
 
     # ---------- 三个 fabric.mod.json ----------
     import json

@@ -2,6 +2,21 @@
 
 This is the short authoritative anchor for the current Herbcraft working state. Every future agent turn that changes source, resources, docs, scripts, validation rules, versions, or release outputs must update this file before reporting completion.
 
+## CI follow-up — 2026-12-13
+
+First 26.3 sync CI compile failed because the new nutrition config key used the removed `KEYSYM` input type. Use the 26.3 `KEYBOARD` type, matching the existing nutrition key. Compile, full build and dedicated-server smoke passed at `fddb746`; built-artifact CI then failed on recoloured bottle pixels. Restored shared bottle pixels in the five 26.3 essence textures and corrected the validator cache paths to 26.3. At `b9e3bbe`, full CI (including built-artifact validators), build, compile-check and all three dedicated-server smoke tests passed. Client interaction and Mod Menu still require manual testing.
+
+## Latest source-change note — 2026-12-13: sync 26.2 into 26.3
+
+Merged 26.2 through `9af35b4`: Core 1.1.5, optional nutrition settings and GUI,
+external nature guard, validators and CI. Retained Minecraft 26.3, Fabric API
+0.162.0+26.3, 26.3 content and input APIs. The Mod Menu dependency imported from
+26.2 and all new functionality still require a 26.3 compile and runtime/client
+validation; historical 26.3 CI results below predate this sync. CI for `b9e3bbe`
+passed compilation, full build, built-artifact validators and server smoke tests.
+For the upstream
+26.2 sync history see `docs/reports/SYNC_MAINLINE_1_1_5_INTO_26_2_20261213.md`.
+
 ## Latest source-change note — 2026-10-13 session `arena/dcbd25af` (26.3 follow-up)
 
 This session continues the 26.3 port. The earlier session's work lived on the now-deleted branch `arena/99a30c9a-herbcraft-source` (commits `429b2eb` … `95f259c`) and was brought onto `arena/dcbd25af-herbcraft-source`. On that branch the CI runs were green (`build`, `compile-check`, `Version consistency`) at `95f259c`.
@@ -101,10 +116,10 @@ Static validations passed: language parity, trade tags, recipe isolation, and JE
 
 ## Current baseline
 
-- Local baseline directory: `release_output/herbcraft_test_20260614_review/`
+- Local baseline directory: `release_output/herbcraft_test_20260614_review/` (source-only archive staged; release JARs not staged)
 - Source archive: `release_output/herbcraft_test_20260614_review/herbcraft-source-current-20260614.zip`
-- Current release/test version: Core/Alchemy `1.1.4`; Cuisine `1.1.3`
-- Minecraft: `26.3` (port in validation)
+- Current release/test versions: Core `1.1.5`; Alchemy `1.1.4`; Cuisine `1.1.3`
+- Minecraft: `26.3`
 - Fabric Loader: `0.19.3+`
 - Fabric API: `0.162.0+26.3+`
 - Java: `25+`
@@ -112,11 +127,18 @@ Static validations passed: language parity, trade tags, recipe isolation, and JE
 - Loom: `1.17-SNAPSHOT`
 - Mappings: Mojang official mappings
 
-## Current output files
+## Latest version change — 2026-12-13 Core 1.1.5
 
-The current local output set should contain:
+- Bumped Core `herbcraft` from `1.1.4` to `1.1.5` for the visual nutrition settings GUI. Alchemy remains `1.1.4` with Core minimum `>=1.1.4`; Cuisine remains `1.1.3`.
+- Alchemy and Cuisine versions and module metadata remain unchanged in this pass.
+- This release version includes the merged optional nutrition settings GUI; its default-off behavior, server-side permission checks, persistence, and client synchronization are unchanged.
+- Updated explicit per-module Gradle versions, Core Fabric metadata, module-version checks, Core JAR expectation, and current release-facing documentation. Detailed note: `docs/reports/VERSION_BUMP_CORE_1_1_5_20261213.md`.
 
-- `herbcraft-1.1.4.jar`
+## Expected release artifact names
+
+When locally packaged, the output set should contain:
+
+- `herbcraft-1.1.5.jar`
 - `herbcraft-alchemy-1.1.4.jar`
 - `herbcraft-cuisine-1.1.3.jar`
 - `herbcraft-source-current-20260614.zip`
@@ -125,7 +147,7 @@ Additional local test artifact:
 
 - `herbcraft-p4-runtime-test-datapack-20260617.zip` — datapack for validating reload-safe P4 metadata integration; not a public release file.
 
-`release_output/` is local/publishing-only and git-ignored. Public jars should be uploaded through GitHub Releases, not committed to the source repository. Do not use a directory literally named `output/`, because platform snapshots exclude it.
+`release_output/` is local/publishing-only and git-ignored. The source-only archive is refreshed, but no release JARs are staged. Source/resource checks pass; Java 25 build and built-JAR verification remain unrun because this environment has no Java executable. Public jars should be uploaded through GitHub Releases, not committed to the source repository. Do not use a directory literally named `output/`, because platform snapshots exclude it.
 
 ## Environment/cache notes
 
@@ -144,7 +166,7 @@ bash scripts/setup_jdk25_temurin.sh
 JAVA_HOME=/tmp/herbcraft-jdk25/jdk-25 ./gradlew build --rerun-tasks
 ```
 
-## Latest source-change note — 2026-06-30 viewer integration fixes
+## Earlier source-change note — 2026-06-30 viewer integration fixes
 
 The Alchemy JEI/REI viewer integration now includes:
 
@@ -161,10 +183,10 @@ Follow-up JEI fix: after REI exact matching was confirmed and JEI still overmatc
 
 ### Versioning
 
-- `build.gradle` sets Core/Alchemy subproject versions to `1.1.4` and Cuisine to `1.1.3`.
-- Core `fabric.mod.json` version is `1.1.4`.
-- Alchemy `fabric.mod.json` version is `1.1.4` and depends on `herbcraft >=1.1.4`.
-- Cuisine `fabric.mod.json` version is `1.1.3` and depends on `herbcraft >=1.1.3`.
+- `build.gradle` sets Core to `1.1.5`, Alchemy to `1.1.4`, and Cuisine to `1.1.3`.
+- Core `fabric.mod.json` version is `1.1.5`.
+- Alchemy `fabric.mod.json` version remains `1.1.4` and depends on `herbcraft >=1.1.4`; this minimum is compatible with Core `1.1.5`.
+- Cuisine `fabric.mod.json` version is `1.1.3` and depends on `herbcraft >=1.1.3`; it remains compatible with Core `1.1.5`.
 
 ### Core
 
@@ -180,6 +202,8 @@ Follow-up JEI fix: after REI exact matching was confirmed and JEI still overmatc
 - Pharmacology qi/relation tuning is now data-backed: `pharmacology_rules.json` owns `temperature_values` and ordered `seven_emotion_rules`; current temperature values are cold -15, cool -8, neutral 0, warm 8, hot 15, and qi regresses by 5 every 600 ticks. Core Codex pharmacology guide microcopy has been clarified in both languages without adding new advancements.
 
 ### Nutrition current state
+
+- Player-facing five-dimension nutrition gameplay is optional and defaults to off. Core writes `config/herbcraft.json`; operators can use the visual settings screen from the optional Mod Menu Config button or the in-game `Open Nutrition Settings` key (default `K`) to view/toggle the server-authoritative setting. The server checks operator permission, persists updates atomically, refreshes online players, and broadcasts the new state; `/herbcraft config nutrition [on|off]` remains a fallback, as does editing `enable_nutrition_system` and restarting. The setting is global to the game instance/server, not per world. Disabled gameplay pauses tracking/decay, removes active nutrition effects/modifiers, and preserves saved values even across deaths while disabled; re-enabling resumes from those values. Profiles stay loaded for the Ingredient Codex, food-nature pharmacology, and addon APIs; knowledge-gated food nutrition tooltips remain informational.
 
 Seven Herbcraft nutrition effects exist:
 
@@ -288,6 +312,7 @@ Run these after meaningful changes:
 ```bash
 JAVA_HOME=/tmp/herbcraft-jdk25/jdk-25 ./gradlew build --rerun-tasks
 python3 scripts/check_lang_diff.py
+python3 scripts/validate_optional_nutrition_system.py
 python3 scripts/validate_custom_nutrition_effects_phase8.py
 python3 scripts/validate_nutrition_correction_phase.py
 python3 scripts/validate_externalized_rules.py
@@ -367,6 +392,14 @@ At the end of every future turn that changes the project, update this file with:
 4. Any new remaining risks.
 
 If this file is not updated after a modifying turn, the next agent may anchor to stale state. That is considered a serious workflow error.
+
+## Last updated
+
+- Date: 2026-12-13
+- Change: Bumped Core (`herbcraft`) only from `1.1.4` to `1.1.5` for the visual nutrition settings GUI. Alchemy remains `1.1.4` with its minimum Core dependency `>=1.1.4`; Cuisine remains `1.1.3`. Report: `docs/reports/VERSION_BUMP_CORE_1_1_5_20261213.md`.
+- Output: Refreshed the source-only archive at `release_output/herbcraft_test_20260614_review/herbcraft-source-current-20260614.zip`; no release JARs were rebuilt or staged because this workspace has no Java executable.
+- Validations: `scripts/check_module_versions.py` and the full `scripts/run_ci_checks.sh --source` suite passed; metadata/language JSON parsing and `git diff --check` passed.
+- Remaining risks: Java 25 clean build, built-JAR inspection, and client smoke test remain outstanding.
 
 ## Last updated
 

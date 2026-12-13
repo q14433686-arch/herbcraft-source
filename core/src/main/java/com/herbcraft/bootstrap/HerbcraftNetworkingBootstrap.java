@@ -20,7 +20,10 @@ public final class HerbcraftNetworkingBootstrap {
       PayloadTypeRegistry.clientboundPlay().register(KnowledgeSyncPayload.TYPE, KnowledgeSyncPayload.STREAM_CODEC);
       PayloadTypeRegistry.clientboundPlay().register(HerbcraftDataSyncPayload.TYPE, HerbcraftDataSyncPayload.STREAM_CODEC);
       PayloadTypeRegistry.clientboundPlay().register(com.herbcraft.nutrition.NutritionSyncPayload.TYPE, com.herbcraft.nutrition.NutritionSyncPayload.STREAM_CODEC);
+      PayloadTypeRegistry.serverboundPlay().register(com.herbcraft.nutrition.NutritionConfigRequestPayload.TYPE, com.herbcraft.nutrition.NutritionConfigRequestPayload.STREAM_CODEC);
+      PayloadTypeRegistry.clientboundPlay().register(com.herbcraft.nutrition.NutritionConfigSyncPayload.TYPE, com.herbcraft.nutrition.NutritionConfigSyncPayload.STREAM_CODEC);
       PayloadTypeRegistry.serverboundPlay().register(ClaimMarkPayload.TYPE, ClaimMarkPayload.STREAM_CODEC);
+      com.herbcraft.nutrition.NutritionConfigNetworking.registerServerReceiver();
 
       ServerPlayNetworking.registerGlobalReceiver(ClaimMarkPayload.TYPE, (payload, context) -> {
          KnowledgeAPI.cycleClaimMark(context.player(), payload.entryKey(), payload.claimId());

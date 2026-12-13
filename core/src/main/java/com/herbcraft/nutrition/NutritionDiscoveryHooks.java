@@ -13,12 +13,15 @@ public final class NutritionDiscoveryHooks {
    private NutritionDiscoveryHooks() {
    }
 
-   public static void onFoodConsumed(ServerPlayer player, ItemStack stack, NutritionProfile profile) {
+   public static void onNutritionApplied(ServerPlayer player, ItemStack stack, NutritionProfile profile) {
       Identifier itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
       if (itemId != null) {
          HerbcraftEvents.NUTRITION_APPLIED.invoker().onNutritionApplied(player, stack.copy(), itemId, profile);
       }
+   }
 
+   public static void onFoodConsumed(ServerPlayer player, ItemStack stack, NutritionProfile profile) {
+      Identifier itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
       if (itemId != null && IngredientsChapter.hasEntry(itemId)) {
          String entryId = IngredientsChapter.entryId(itemId);
          com.herbcraft.api.KnowledgeManager.markEncountered(player, IngredientsChapter.CHAPTER_ID, entryId);

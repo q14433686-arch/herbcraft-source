@@ -1,10 +1,10 @@
 # Herbcraft External Extension Specification Draft
 
 Status: **DRAFT / partially implemented; P4.1 JSON spec formalized**
-Target baseline: Herbcraft Core/Alchemy `1.1.4`, Cuisine `1.1.3`, Minecraft `26.3` (port in validation), Fabric Loader `0.19.3+`, Java `25+
+Target baseline: Herbcraft Core `1.1.5`, Alchemy `1.1.4`, Cuisine `1.1.3`, Minecraft `26.3` (port in validation), Fabric Loader `0.19.3+`, Java `25+`
 Purpose: define a future-safe path for third-party mod/data-pack compatibility without turning Herbcraft into an unstable pile of hardcoded cross-mod patches.
 
-> P4.1 formal JSON contract: `docs/JSON_EXTENSION_SPEC_1_1_3.md`. This draft remains the roadmap/history document; the JSON spec is now the authoritative schema reference for public data extension paths.
+> P4.1 formal JSON contract, current named copy: `docs/JSON_EXTENSION_SPEC_1_1_5.md`. This draft remains the roadmap/history document; the JSON spec is now the authoritative schema reference for public data extension paths.
 
 > This file is a planning/specification draft plus implementation tracker. As of 2026-06-17, the first low-risk Core external data merge layer is implemented for selected reload-safe paths, server-authoritative nutrition/nature/ingredient metadata syncs to clients, startup-only loaded-mod/addon herb edible extension is implemented, optional `food_rolls` are implemented for bundled/startup herb food data, and P4 read-only/event Java APIs are implemented. Java write/registration APIs remain deferred.
 
@@ -32,9 +32,9 @@ But it must avoid unsafe promises such as:
 - UI/network/component/registry IDs are editable balance data;
 - two conflicting compat packs can define the same item with no deterministic rule.
 
-## 2. Current `1.1.4` Core/Alchemy reality
+## 2. Current Core `1.1.5` / Alchemy `1.1.4` reality
 
-In the current Herbcraft Core/Alchemy `1.1.4` line, many systems are already data-backed internally, but most of them are loaded as **bundled module resources**, not as a fully public datapack merge API.
+In the current Herbcraft Core `1.1.5` and Alchemy `1.1.4` modules, many systems are already data-backed internally, but most of them are loaded as **bundled module resources**, not as a fully public datapack merge API. The Core 1.1.5 version bump and nutrition settings GUI do not expand the public datapack/Java API surface.
 
 Current internal files include:
 
@@ -717,7 +717,7 @@ This is high-risk because it touches UI and sync. It should be planned for a lar
 
 ## 11. Homeostatic compatibility roadmap
 
-Current Herbcraft Core/Alchemy `1.1.4` has optional Homeostatic thirst/drinkable data.
+Current Herbcraft Core `1.1.5` has optional Homeostatic thirst/drinkable data.
 
 Important learned rule:
 
@@ -841,7 +841,7 @@ docs/examples/external_extension_compat_pack/
 Current client sync status:
 
 ```text
-As of Core/Alchemy 1.1.4, server-authoritative nutrition profiles, nature profiles, and 食材录 ingredient entry IDs are synced to clients. This lets multiplayer/datapack-provided nutrition/nature/ingredient data participate in client tooltip and Codex-facing display. Codex snapshots themselves are still generated server-side.
+In the current Core `1.1.5` and Alchemy `1.1.4` modules, server-authoritative nutrition profiles, nature profiles, and 食材录 ingredient entry IDs remain synced to clients. This lets multiplayer/datapack-provided nutrition/nature/ingredient data participate in client tooltip and Codex-facing display. Codex snapshots themselves are still generated server-side.
 ```
 
 ### Phase 3: Startup-only herb food extension
@@ -1030,7 +1030,7 @@ Recommended next directions:
 4. Client-test the implemented P3.10 raw herb food-roll balance in the packaged `1.1.3` jars. Confirm common scenery/flower/leaf/sapling spam no longer replaces real early food, retest stronger seeds so they feel meaningful without becoming bread, and confirm sugar cane remains visible +1 while providing about +2 hidden saturation plus Homeostatic hydration amount 3. Keep P3.10 data-driven and validator-backed.
 5. Keep P3's boundary explicit: loaded-mod/addon startup resources only, not world datapack /reload edible-component changes.
 6. Client-test any guidance/food-balance implementation with a fresh player/world; it must reduce confusion and avoid making common forage replace real food.
-7. `1.1.4` Core/Alchemy version bump/release packaging is now done in the current source line; after final client smoke, resume P4 Java API design rather than adding more patch-scope systems.
+7. The Core `1.1.5` version bump is now reflected in the current source line; after validating the 1.1.5 release build, resume P4 Java API design rather than adding more patch-scope systems.
 
 Already validated in current source/release line:
 - Latest nutrition correction matrix: 津液/Fluids is decoupled from the ordinary correction matrix.

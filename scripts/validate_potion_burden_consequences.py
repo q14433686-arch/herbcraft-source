@@ -3,6 +3,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 ROOT = Path(__file__).resolve().parents[1]
 errors=[]
 def require(c,m):
@@ -41,7 +42,7 @@ for lang in ['en_us','zh_cn']:
     for k in ['message.herbcraft_alchemy.potion_burden.stage.steady','message.herbcraft_alchemy.potion_burden.stage.warming','message.herbcraft_alchemy.potion_burden.stage.strain','message.herbcraft_alchemy.potion_burden.stage.overload']:
         require(k in data, f'missing {lang} burden stage message {k}')
 require('PotionBurdenConsequenceRuntime.class' in verify, 'verify_built_jars should check consequence class')
-jar=ROOT/'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar=built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z: names=set(z.namelist())
     require('com/herbcraft/alchemy/potion/PotionBurdenConsequenceRuntime.class' in names, 'built jar missing consequence runtime class')
