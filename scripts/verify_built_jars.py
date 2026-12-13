@@ -11,10 +11,13 @@ JARS = {
         'version': CORE_VERSION,
         'classes': [
             'com/herbcraft/Herbcraft.class',
+            'com/herbcraft/HerbcraftConfig.class',
             'com/herbcraft/knowledge/client/HerbcraftCoreClient.class',
             'com/herbcraft/effect/HerbcraftMobEffects.class',
             'com/herbcraft/effect/NutritionEffectRules.class',
             'com/herbcraft/nutrition/NutritionDebugCommands.class',
+            'com/herbcraft/nutrition/NutritionSyncPayload.class',
+            'com/herbcraft/nutrition/client/NutritionClientCache.class',
             'com/herbcraft/knowledge/CodexGuideRegistry.class',
             'com/herbcraft/guide/GuideHintManager.class',
             'com/herbcraft/knowledge/IngredientsChapter.class',
