@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 import sys
 import zipfile
 
@@ -51,7 +52,7 @@ for lang_name in ["zh_cn.json", "en_us.json"]:
     ]:
         checks.append((f"{lang_name} contains {key}", key in lang))
 
-jar_path = ROOT / "alchemy/build/libs/herbcraft-alchemy-1.1.3.jar"
+jar_path = built_mod_jar(ROOT, 'alchemy')
 if jar_path.exists():
     with zipfile.ZipFile(jar_path) as zf:
         names = set(zf.namelist())

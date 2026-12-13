@@ -2,6 +2,7 @@
 import sys
 import zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
 def require(c,m):
@@ -19,7 +20,7 @@ require('DistilledEssenceBrewing.isBrewable' in mixin, 'brewing stand isBrewable
 require('DistilledEssenceBrewing.brew(items)' in mixin, 'brewing stand doBrew should execute distilled essence route')
 require('HiddenCuisineCatalystBrewing.isBrewable(items)' in mixin, 'hidden cuisine catalyst route should remain intact')
 require('DistilledEssenceBrewing.class' in verify, 'verify_built_jars should check DistilledEssenceBrewing class')
-jar=ROOT/'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar=built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z: names=set(z.namelist())
     require('com/herbcraft/alchemy/distillation/DistilledEssenceBrewing.class' in names, 'built jar missing DistilledEssenceBrewing.class')
