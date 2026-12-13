@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-13 In-game nutrition configuration
+
+### Added
+
+- Added operator commands `/herbcraft config nutrition`, `/herbcraft config nutrition on`, and `/herbcraft config nutrition off` for status and runtime changes.
+- Config changes are written through a flushed temporary file and atomic replacement where supported; unrelated JSON keys are preserved, malformed files are left untouched, and failed writes do not change the live setting.
+- Toggling the server setting immediately refreshes effects/modifiers and syncs every online player. Disabling nutrition preserves player values even through deaths while disabled.
+- Extended the optional-nutrition validator to check in-game command registration, persistence ordering, corruption safety, and online-player synchronization.
+
 ## 2026-12-13 Optional nutrition gameplay
 
 ### Changed

@@ -83,7 +83,7 @@ Follow-up JEI fix: after REI exact matching was confirmed and JEI still overmatc
 
 ### Nutrition current state
 
-- Player-facing five-dimension nutrition gameplay is optional and defaults to off. Core writes `config/herbcraft.json`; set `enable_nutrition_system` to `true` and restart Minecraft (single-player) or the dedicated server. The server syncs this choice to clients. Disabled gameplay pauses nutrition tracking/decay and removes active nutrition effects without itself clearing saved values (existing death-reset behavior still applies); profiles stay loaded for the Ingredient Codex, food-nature pharmacology, and addon APIs; knowledge-gated food nutrition tooltips remain informational.
+- Player-facing five-dimension nutrition gameplay is optional and defaults to off. Core writes `config/herbcraft.json`; an operator can query/change it in-game with `/herbcraft config nutrition [on|off]`, which saves atomically and syncs online players, or edit `enable_nutrition_system` in the file and restart. The setting is global to the game instance/server, not per world. Disabled gameplay pauses tracking/decay, removes active nutrition effects/modifiers, and preserves saved values even across deaths while disabled; re-enabling resumes from those values. Profiles stay loaded for the Ingredient Codex, food-nature pharmacology, and addon APIs; knowledge-gated food nutrition tooltips remain informational.
 
 Seven Herbcraft nutrition effects exist:
 

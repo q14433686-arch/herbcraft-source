@@ -66,6 +66,15 @@ public final class NutritionDebugCommands {
                         .suggests(PRESET_SUGGESTIONS)
                         .executes(NutritionDebugCommands::preset))))
             )
+            .then(Commands.literal("config")
+               .then(Commands.literal("nutrition")
+                  .executes(NutritionConfigCommands::status)
+                  .then(Commands.literal("on")
+                     .executes(context -> NutritionConfigCommands.set(context, true)))
+                  .then(Commands.literal("off")
+                     .executes(context -> NutritionConfigCommands.set(context, false)))
+               )
+            )
       ));
    }
 

@@ -35,13 +35,17 @@ public final class NutritionRuntimeService {
    }
 
    public static void onLogin(ServerPlayer player) {
+      onConfigChanged(player);
+   }
+
+   /** Applies a changed server config to an online player and synchronizes the authoritative setting. */
+   public static void onConfigChanged(ServerPlayer player) {
       if (!HerbcraftConfig.nutritionEnabled()) {
          clearDisabledNutritionState(player);
          NutritionManager.syncToClient(player);
          return;
       }
       evaluateAndApply(player, NutritionManager.nutritionState(player));
-      NutritionManager.syncToClient(player);
    }
 
    public static void onDeath(ServerPlayer player) {

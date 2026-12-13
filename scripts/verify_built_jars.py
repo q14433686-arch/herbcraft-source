@@ -16,6 +16,7 @@ JARS = {
             'com/herbcraft/effect/HerbcraftMobEffects.class',
             'com/herbcraft/effect/NutritionEffectRules.class',
             'com/herbcraft/nutrition/NutritionDebugCommands.class',
+            'com/herbcraft/nutrition/NutritionConfigCommands.class',
             'com/herbcraft/nutrition/NutritionSyncPayload.class',
             'com/herbcraft/nutrition/client/NutritionClientCache.class',
             'com/herbcraft/knowledge/CodexGuideRegistry.class',

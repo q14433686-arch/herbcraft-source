@@ -108,7 +108,7 @@ It should contain exactly the current useful local release set:
 
 ### Core nutrition system
 
-- The five-dimension player nutrition gameplay is optional and defaults to off. Core creates `config/herbcraft.json`; set `enable_nutrition_system` to `true` and restart Minecraft (single-player) or the dedicated server to enable it. The server's setting is synced to clients; turning it off pauses tracking/decay and clears active Herbcraft nutrition effects without itself clearing saved values (existing death-reset behavior still applies). Static nutrition profiles remain loaded for the Ingredient Codex, food-nature bridge, and read-only APIs; knowledge-gated food nutrition tooltips remain informational.
+- The five-dimension player nutrition gameplay is optional and defaults to off. Core creates `config/herbcraft.json`. Operators can inspect/toggle it in-game with `/herbcraft config nutrition [on|off]`; changes are atomically persisted to the server config and synced to online clients. The value is global per game instance/server, not per world. Editing `enable_nutrition_system` in the JSON and restarting remains supported. Turning it off pauses tracking/decay, removes active effects/modifiers, and preserves saved player values even through deaths while disabled. Static nutrition profiles remain loaded for the Ingredient Codex, food-nature bridge, and read-only APIs; knowledge-gated food nutrition tooltips remain informational.
 - When nutrition gameplay is disabled, keep food knowledge/discovery independent: eating foods can still advance the Ingredient Codex, but `NUTRITION_APPLIED` should only fire when a nutrition profile has actually been applied.
 
 Nutrition has been heavily updated in this test baseline:
