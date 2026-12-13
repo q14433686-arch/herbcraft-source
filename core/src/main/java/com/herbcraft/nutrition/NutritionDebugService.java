@@ -1,5 +1,6 @@
 package com.herbcraft.nutrition;
 
+import com.herbcraft.HerbcraftConfig;
 import java.util.Map;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -9,6 +10,9 @@ public final class NutritionDebugService {
    }
 
    public static void setNutritionForDebug(ServerPlayer player, String dimension, int value) {
+      if (!HerbcraftConfig.nutritionEnabled()) {
+         return;
+      }
       PlayerNutritionState state = NutritionManager.nutritionState(player);
       if ("all".equals(dimension)) {
          for (String dim : NutritionProfile.DIMENSIONS) {
@@ -22,6 +26,9 @@ public final class NutritionDebugService {
    }
 
    public static void applyNutritionPresetForDebug(ServerPlayer player, String preset) {
+      if (!HerbcraftConfig.nutritionEnabled()) {
+         return;
+      }
       PlayerNutritionState state = NutritionManager.nutritionState(player);
       for (String dim : NutritionProfile.DIMENSIONS) {
          state.setDirect(dim, 500);

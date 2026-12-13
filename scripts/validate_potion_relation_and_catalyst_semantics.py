@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 import sys
 import zipfile
 
@@ -50,7 +51,7 @@ rules = (ALCH / 'src/main/resources/data/herbcraft_alchemy/distillation_rules.js
 for token in ['minecraft:honeycomb', 'minecraft:redstone', 'minecraft:glowstone_dust', 'minecraft:amethyst_shard']:
     checks.append((f'distillation_rules token {token}', token in rules))
 
-jar_path = ROOT / 'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar_path = built_mod_jar(ROOT, 'alchemy')
 if jar_path.exists():
     with zipfile.ZipFile(jar_path) as zf:
         names = set(zf.namelist())

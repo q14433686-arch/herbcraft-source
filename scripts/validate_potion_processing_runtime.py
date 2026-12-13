@@ -3,6 +3,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -74,7 +75,7 @@ require('POTION_PROCESSING_STYLE' in components and 'potion_processing_style' in
 require('PotionProcessingRuntime.class' in verify, 'verify_built_jars should check PotionProcessingRuntime class')
 require('AlchemyPotionComponents.class' in verify, 'verify_built_jars should check AlchemyPotionComponents class')
 
-jar = ROOT / 'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar = built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z:
         names = set(z.namelist())
