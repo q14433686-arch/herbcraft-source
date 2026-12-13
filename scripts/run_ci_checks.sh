@@ -13,10 +13,35 @@ case "$MODE" in
     ;;
 esac
 
-printf '==> scripts/check_module_versions.py\n'
-python3 scripts/check_module_versions.py
-printf '\n==> scripts/check_lang_diff.py\n'
-python3 scripts/check_lang_diff.py
+run_check() {
+  local check="$1"
+  local output
+  local status
+  local detail
+
+  printf '\n==> %s\n' "$check"
+  if output="$(python3 "$check" 2>&1)"; then
+    printf '%s\n' "$output"
+    return 0
+  else
+    status=$?
+    printf '%s\n' "$output"
+    detail="$(printf '%s\n' "$output" | tail -n 3 | tr '\n' ' ' | sed 's/%/%25/g; s/::/%3A%3A/g')"
+    echo "::error title=CI validation failed::$check exited with $status: $detail"
+    if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+      {
+        printf '### Failed validation: `%s`\n\n' "$check"
+        printf '%s\n' '```text'
+        printf '%s\n' "$output" | tail -n 20
+        printf '%s\n' '```'
+      } >> "$GITHUB_STEP_SUMMARY"
+    fi
+    return "$status"
+  fi
+}
+
+run_check scripts/check_module_versions.py
+run_check scripts/check_lang_diff.py
 
 for check in scripts/validate_*.py; do
   case "$MODE:$check" in
@@ -31,8 +56,7 @@ for check in scripts/validate_*.py; do
       ;;
   esac
 
-  printf '\n==> %s\n' "$check"
-  python3 "$check"
+  run_check "$check"
 done
 
 if [[ "$MODE" == "--source" ]]; then
