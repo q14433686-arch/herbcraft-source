@@ -16,7 +16,10 @@ public final class HerbcraftLifecycleBootstrap {
       KnowledgeSyncManager.register();
       HerbcraftDataSyncManager.register();
       PlayerStateSync.register();
-      ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> NutritionManager.onLogin(handler.getPlayer()));
+      ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+         NutritionManager.onLogin(handler.getPlayer());
+         com.herbcraft.nutrition.NutritionConfigNetworking.sendState(handler.getPlayer());
+      });
       ServerTickEvents.END_LEVEL_TICK.register(level -> {
          if (!level.isClientSide()) {
             long gameTime = level.getGameTime();

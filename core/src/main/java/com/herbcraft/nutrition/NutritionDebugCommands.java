@@ -1,5 +1,6 @@
 package com.herbcraft.nutrition;
 
+import com.herbcraft.HerbcraftConfig;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -65,6 +66,15 @@ public final class NutritionDebugCommands {
                         .suggests(PRESET_SUGGESTIONS)
                         .executes(NutritionDebugCommands::preset))))
             )
+            .then(Commands.literal("config")
+               .then(Commands.literal("nutrition")
+                  .executes(NutritionConfigCommands::status)
+                  .then(Commands.literal("on")
+                     .executes(context -> NutritionConfigCommands.set(context, true)))
+                  .then(Commands.literal("off")
+                     .executes(context -> NutritionConfigCommands.set(context, false)))
+               )
+            )
       ));
    }
 
@@ -73,11 +83,17 @@ public final class NutritionDebugCommands {
    }
 
    private static int getOne(CommandContext<CommandSourceStack> context, ServerPlayer player) {
+      if (!requireEnabled(context.getSource())) {
+         return 0;
+      }
       context.getSource().sendSuccess(() -> statusLine(player), false);
       return 1;
    }
 
    private static int set(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+      if (!requireEnabled(context.getSource())) {
+         return 0;
+      }
       Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, "targets");
       String dimension = StringArgumentType.getString(context, "dimension");
       int value = IntegerArgumentType.getInteger(context, "value");
@@ -96,6 +112,9 @@ public final class NutritionDebugCommands {
    }
 
    private static int preset(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+      if (!requireEnabled(context.getSource())) {
+         return 0;
+      }
       Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, "targets");
       String preset = StringArgumentType.getString(context, "preset");
       if (!PRESETS.contains(preset)) {
@@ -110,6 +129,14 @@ public final class NutritionDebugCommands {
          true
       );
       return targets.size();
+   }
+
+   private static boolean requireEnabled(CommandSourceStack source) {
+      if (HerbcraftConfig.nutritionEnabled()) {
+         return true;
+      }
+      source.sendFailure(Component.translatable("command.herbcraft.nutrition.disabled"));
+      return false;
    }
 
    private static Component statusLine(ServerPlayer player) {

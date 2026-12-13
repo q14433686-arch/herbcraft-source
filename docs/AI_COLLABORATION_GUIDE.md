@@ -1,7 +1,7 @@
 # Herbcraft AI Collaboration Guide
 
 Status: prompt and workflow guide for future AI/helper sessions  
-Target: Herbcraft Core/Alchemy `1.1.4+` and Cuisine `1.1.3+`
+Target: Herbcraft Core `1.1.5+`, Alchemy `1.1.4+`, and Cuisine `1.1.3+`
 
 Use this file when asking another AI or developer to work on Herbcraft. It exists so the author does not need to repeat long context every time.
 
@@ -20,7 +20,7 @@ python3 scripts/generate_agent_brief.py --write
 
 docs/reports/CURRENT_AGENT_BRIEF.md
 
-再按其中列出的顺序阅读 CURRENT_BASELINE.md、docs/DOCUMENTATION_INDEX.md、NEXT_TASK.md、docs/JSON_EXTENSION_SPEC_1_1_3.md、docs/EXTENDING_HERBCRAFT.md、CHANGELOG.md。
+再按其中列出的顺序阅读 CURRENT_BASELINE.md、docs/DOCUMENTATION_INDEX.md、NEXT_TASK.md、docs/JSON_EXTENSION_SPEC_1_1_5.md、docs/EXTENDING_HERBCRAFT.md、CHANGELOG.md。
 
 执行任务时必须遵循：
 用户本轮需求 > 当前源码/资源 > 当前文档 > 旧记忆/旧聊天记录。
@@ -57,13 +57,13 @@ Herbcraft 规则：Java 管机制，JSON 管内容；能数据驱动就不要硬
 | Task type | Read first |
 |---|---|
 | Any task | `AGENT_BRIEF.md`, generated `CURRENT_AGENT_BRIEF.md`, `CURRENT_BASELINE.md`, `NEXT_TASK.md` |
-| Add datapack compatibility | `docs/JSON_EXTENSION_SPEC_1_1_3.md`, `docs/ADDON_AUTHOR_QUICKSTART_1_1_3.md`, `docs/examples/external_extension_compat_pack/` |
-| Add code addon integration | `docs/ADDON_AUTHOR_QUICKSTART_1_1_3.md`, `docs/examples/herbcraft_readonly_event_addon/`, `docs/PUBLIC_EXTENSION_API_DESIGN.md` |
+| Add datapack compatibility | `docs/JSON_EXTENSION_SPEC_1_1_5.md`, `docs/ADDON_AUTHOR_QUICKSTART_1_1_5.md`, `docs/examples/external_extension_compat_pack/` |
+| Add code addon integration | `docs/ADDON_AUTHOR_QUICKSTART_1_1_5.md`, `docs/examples/herbcraft_readonly_event_addon/`, `docs/PUBLIC_EXTENSION_API_DESIGN.md` |
 | Change nutrition | `data/herbcraft/nutrition_rules.json`, `nutrition_profiles.json`, `nutrition_correction_rules.json`, validators, `docs/HERBCRAFT_FULL_SYSTEM_WIKI_1_1_3.md` |
 | Change pharmacology | `data/herbcraft/pharmacology_rules.json`, `herb_natures.json`, `PharmacologyResolver`, `docs/HERBCRAFT_FULL_SYSTEM_WIKI_1_1_3.md` |
 | Change raw herb food values | `data/herbcraft/herbs.json`, `scripts/validate_raw_herb_food_balance.py`, raw herb reports |
 | Change Farmer+More compat | `docs/compat_drafts/food_mods_26_1_2/compat_review_round5_farmer_moredelight.csv`, Core bundled `data/farmers_moredelight_herbcraft/herbcraft/` |
-| Publish/release | `CURRENT_BASELINE.md`, `docs/RELEASE_PAGE_COPY_1.1.4.md`, `docs/MCMOD_RELEASE_COPY_1.1.4.md`, `CHANGELOG.md` |
+| Publish/release | `CURRENT_BASELINE.md`, `docs/RELEASE_PAGE_COPY_1.1.5.md`, `docs/MCMOD_RELEASE_COPY_1.1.5.md`, `CHANGELOG.md` |
 
 ## 4. What not to let an AI do silently
 

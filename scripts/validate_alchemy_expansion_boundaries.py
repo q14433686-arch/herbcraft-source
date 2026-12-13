@@ -2,6 +2,7 @@
 import sys
 import zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
 def require(c,m):
@@ -23,7 +24,7 @@ require('PROCESSING_STYLE_APPLIED' in processing, 'PotionProcessingRuntime shoul
 for forbidden in ['registerStyle(', 'registerPotion(', 'registerBurdenProfile(', 'registerDistillation']:
     require(forbidden not in api, f'AlchemyProcessingAPI should not expose write registration method {forbidden}')
 require('AlchemyExpansionEvents.class' in verify and 'AlchemyProcessingAPI.class' in verify, 'verify_built_jars should check P8 hook/API classes')
-jar=ROOT/'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar=built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z: names=set(z.namelist())
     for cls in ['com/herbcraft/alchemy/AlchemyExpansionEvents.class','com/herbcraft/alchemy/AlchemyProcessingAPI.class']:

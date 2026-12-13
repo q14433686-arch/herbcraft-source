@@ -3,6 +3,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -65,7 +66,7 @@ for lang in ['en_us', 'zh_cn']:
     lang_data = json.loads((ROOT / f'alchemy/src/main/resources/assets/herbcraft/lang/{lang}.json').read_text(encoding='utf-8'))
     require('tooltip.herbcraft.potion.burden_weights' in lang_data, f'missing burden weight tooltip key in {lang}')
 
-jar = ROOT / 'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar = built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z:
         names = set(z.namelist())

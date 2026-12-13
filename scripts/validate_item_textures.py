@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
-import json
 import tempfile
 import urllib.request
 import zipfile
@@ -41,12 +41,29 @@ BOWL_CONTENT_MASK = {
 }
 
 
+def find_vanilla_client() -> Path:
+    candidates = []
+    if client_jar := os.environ.get("HERBCRAFT_VANILLA_CLIENT_JAR"):
+        candidates.append(Path(client_jar))
+    candidates.extend(
+        [
+            CLIENT_JAR,
+            Path.home() / ".gradle" / "caches" / "fabric-loom" / "26.2" / "minecraft-client.jar",
+            Path.home() / ".gradle" / "caches" / "fabric-loom" / "26.2" / "minecraft-merged.jar",
+            Path("/home/user/cache/minecraft/client-26.2.jar"),
+        ]
+    )
+    return next((candidate for candidate in candidates if candidate.is_file()), CLIENT_JAR)
+
+
 def ensure_vanilla_templates() -> None:
     VANILLA.mkdir(parents=True, exist_ok=True)
-    if not CLIENT_JAR.exists():
+    client_jar = find_vanilla_client()
+    if not client_jar.exists():
         version = json.load(urllib.request.urlopen(MC_VERSION_JSON))
         urllib.request.urlretrieve(version["downloads"]["client"]["url"], CLIENT_JAR)
-    with zipfile.ZipFile(CLIENT_JAR) as zf:
+        client_jar = CLIENT_JAR
+    with zipfile.ZipFile(client_jar) as zf:
         for name in REQUIRED_TEMPLATES:
             out = VANILLA / name
             if not out.exists():

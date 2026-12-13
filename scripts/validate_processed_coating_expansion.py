@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json, sys, zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
 def require(c,m):
@@ -43,7 +44,7 @@ for lang in ['en_us','zh_cn']:
     for key in ['tooltip.herbcraft.coating.processing','tooltip.herbcraft.coating.processing.sustained','tooltip.herbcraft.coating.processing.intense','tooltip.herbcraft.coating.processing.purified']:
         require(key in data, f'missing {lang} key {key}')
 require('ProcessedCoatingRules.class' in verify and 'processed_coating_rules.json' in verify, 'verify_built_jars should check processed coating rule artifacts')
-jar=ROOT/'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar=built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z: names=set(z.namelist())
     require('com/herbcraft/alchemy/coating/ProcessedCoatingRules.class' in names, 'built jar missing ProcessedCoatingRules.class')
