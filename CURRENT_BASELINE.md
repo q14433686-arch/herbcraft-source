@@ -4,7 +4,7 @@ This is the short authoritative anchor for the current Herbcraft working state. 
 
 ## CI follow-up — 2026-12-13
 
-First 26.3 sync CI compile failed because the new nutrition config key used the removed `KEYSYM` input type. Use the 26.3 `KEYBOARD` type, matching the existing nutrition key. Full CI and smoke results are pending rerun.
+First 26.3 sync CI compile failed because the new nutrition config key used the removed `KEYSYM` input type. Use the 26.3 `KEYBOARD` type, matching the existing nutrition key. Compile, full build and dedicated-server smoke passed at `fddb746`; built-artifact CI then failed on recoloured bottle pixels. Restored shared bottle pixels in the five 26.3 essence textures and corrected the validator cache paths to 26.3. Full CI rerun is pending. Client interaction and Mod Menu still require manual testing.
 
 ## Latest source-change note — 2026-12-13: sync 26.2 into 26.3
 

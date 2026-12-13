@@ -48,9 +48,9 @@ def find_vanilla_client() -> Path:
     candidates.extend(
         [
             CLIENT_JAR,
-            Path.home() / ".gradle" / "caches" / "fabric-loom" / "26.2" / "minecraft-client.jar",
-            Path.home() / ".gradle" / "caches" / "fabric-loom" / "26.2" / "minecraft-merged.jar",
-            Path("/home/user/cache/minecraft/client-26.2.jar"),
+            Path.home() / ".gradle" / "caches" / "fabric-loom" / "26.3" / "minecraft-client.jar",
+            Path.home() / ".gradle" / "caches" / "fabric-loom" / "26.3" / "minecraft-merged.jar",
+            Path("/home/user/cache/minecraft/client-26.3.jar"),
         ]
     )
     return next((candidate for candidate in candidates if candidate.is_file()), CLIENT_JAR)
