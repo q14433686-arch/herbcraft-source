@@ -1,5 +1,6 @@
 package com.herbcraft.nutrition;
 
+import com.herbcraft.HerbcraftConfig;
 import com.herbcraft.HerbcraftPlayerData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -14,12 +15,20 @@ public final class NutritionManager {
    public static void onFoodConsumed(ServerPlayer player, ItemStack stack) {
       NutritionRegistry.get(stack).ifPresent(profile -> {
          if (!profile.isEmpty()) {
+            boolean nutritionEnabled = HerbcraftConfig.nutritionEnabled();
             PlayerNutritionState state = nutritionState(player);
-            net.minecraft.resources.Identifier itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
-            state.recordMeal(player.level().getGameTime(), itemId == null ? "unknown" : itemId.toString(), profile);
-            state.addFromProfile(profile);
+            if (nutritionEnabled) {
+               net.minecraft.resources.Identifier itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+               state.recordMeal(player.level().getGameTime(), itemId == null ? "unknown" : itemId.toString(), profile);
+               state.addFromProfile(profile);
+               NutritionDiscoveryHooks.onNutritionApplied(player, stack, profile);
+            }
+
+            // Food knowledge/discovery remains independent of the optional player-state mechanics.
             NutritionDiscoveryHooks.onFoodConsumed(player, stack, profile);
-            NutritionRuntimeService.evaluateAndApply(player, state);
+            if (nutritionEnabled) {
+               NutritionRuntimeService.evaluateAndApply(player, state);
+            }
          }
       });
    }

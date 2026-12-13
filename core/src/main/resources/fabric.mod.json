@@ -20,6 +20,9 @@
 		"client": [
 			"com.herbcraft.knowledge.client.HerbcraftCoreClient"
 		],
+		"modmenu": [
+			"com.herbcraft.compat.modmenu.HerbcraftModMenu"
+		],
 		"jade": [
 			"com.herbcraft.compat.jade.HerbcraftJadePlugin"
 		]
@@ -34,6 +37,7 @@
 		"fabric-api": ">=0.151.0+26.1.2"
 	},
 	"suggests": {
-		"jade": ">=26.1.0"
+		"jade": ">=26.1.0",
+		"modmenu": ">=18.1.0-beta.2"
 	}
 }

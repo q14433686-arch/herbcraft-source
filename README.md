@@ -30,6 +30,18 @@ This repository is a three-module Gradle project:
 2. **Information is earned.** Unknown Codex entries, hidden recipes, Jade/tooltip hints, and recipe hints must not spoil full information too early.
 3. **Data first, code second.** Core herb values live in `data/herbcraft/herbs.json`; raw herb probabilistic food restoration uses optional `food_rolls`; recipes, trades, tags, loot, guides, hints, pharmacology rules, and language should stay data-driven unless behavior truly needs Java.
 
+## Optional nutrition gameplay
+
+The five-dimension player nutrition gameplay in Core is **off by default**. On first launch, Core creates `config/herbcraft.json` with:
+
+```json
+{
+  "enable_nutrition_system": false
+}
+```
+
+Open Herbcraft's visual settings from its **Config** button in Mod Menu, or use the in-game **Open Nutrition Settings** key (default `K`, rebindable under Options → Controls). The screen shows the server's current state and provides an Enable/Disable button; only server operators can change it, and the server verifies and persists every request. Mod Menu is optional. The operator commands `/herbcraft config nutrition`, `/herbcraft config nutrition on`, and `/herbcraft config nutrition off` remain available as a fallback. All paths save the server-authoritative value to `config/herbcraft.json` by flushing a temporary file and atomically replacing the config when supported; unrelated JSON keys are preserved, malformed files are left untouched, and a failed write does not change the active setting. The setting applies to that game instance/server rather than to one world and is synchronized to connected clients, so multiplayer clients do not need a matching local config. If needed, edit `enable_nutrition_system` in the JSON file and restart Minecraft or the dedicated server. Turning gameplay off pauses tracking/decay, removes active Herbcraft nutrition effects, and preserves saved player nutrition values, including across deaths while disabled. Static nutrition profiles remain loaded for the Ingredient Codex, food-nature compatibility, and addon APIs; knowledge-gated food nutrition tooltips remain informational.
+
 ## Optional compatibility
 
 - **Jade**: optional knowledge-gated overlays for herbs/items/blocks.

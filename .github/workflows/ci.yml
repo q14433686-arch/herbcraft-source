@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-checks:
+    name: Source and resource checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Validate the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+          cache: pip
+          cache-dependency-path: scripts/requirements-ci.txt
+
+      - name: Install validator dependencies
+        run: python -m pip install -r scripts/requirements-ci.txt
+
+      - name: Run source and resource validators
+        run: bash scripts/run_ci_checks.sh --source
+
+  build:
+    name: Build and verify all modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+          cache: pip
+          cache-dependency-path: scripts/requirements-ci.txt
+
+      - name: Install validator dependencies
+        run: python -m pip install -r scripts/requirements-ci.txt
+
+      - name: Build all modules
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon clean build > gradle-build.log 2>&1
+          build_status=$?
+          cat gradle-build.log
+          if [[ $build_status -ne 0 ]]; then
+            {
+              echo "### Gradle build failed"
+              echo '```text'
+              tail -n 100 gradle-build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            diagnostics=$(tail -n 80 gradle-build.log | tr '\n' ' ')
+            diagnostics=${diagnostics//'%'/'%25'}
+            diagnostics=${diagnostics//$'\r'/'%0D'}
+            diagnostics=${diagnostics//$'\n'/'%0A'}
+            printf '::error title=Gradle build failed (exit %s)::%s\n' "$build_status" "$diagnostics"
+            exit "$build_status"
+          fi
+
+      - name: Verify built mod jars
+        run: python scripts/verify_built_jars.py
+
+      - name: Run all source, resource, and built-artifact validators
+        run: bash scripts/run_ci_checks.sh --built
+
+      - name: Upload module jars and build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: herbcraft-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            core/build/libs/*.jar
+            alchemy/build/libs/*.jar
+            cuisine/build/libs/*.jar
+            gradle-build.log
+            core/build/reports/**
+            alchemy/build/reports/**
+            cuisine/build/reports/**
+          if-no-files-found: warn
+          retention-days: 14

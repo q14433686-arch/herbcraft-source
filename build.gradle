@@ -8,6 +8,7 @@ allprojects {
         maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
         mavenCentral()
         maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me/' }
+        maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/' }
         maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' }
         maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' }
         maven { name = 'Architectury'; url = 'https://maven.architectury.dev/' }
@@ -32,6 +33,7 @@ subprojects {
 
     if (project.name == 'core') {
         dependencies {
+            compileOnly "com.terraformersmc:modmenu:${rootProject.modmenu_version}"
             compileOnly "maven.modrinth:jade:26.1.0+fabric"
             runtimeOnly "maven.modrinth:jade:26.1.0+fabric"
         }

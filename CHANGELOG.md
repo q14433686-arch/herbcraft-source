@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 2026-12-13 In-game nutrition configuration
+
+### Added
+
+- Added a visual Nutrition Gameplay Settings screen, registered as Herbcraft's Config screen in optional Mod Menu and available in-game through the rebindable `Open Nutrition Settings` key (default `K`). It displays the server's current status, permission state, and Enable/Disable action.
+- Added server-authoritative config query/update payloads. The server validates operator permission, persists accepted changes, refreshes every online player's effects and nutrition sync, and broadcasts the new setting to all clients.
+- Kept `/herbcraft config nutrition [on|off]` as a fallback. Config changes use a flushed temporary file and atomic replacement where supported; unrelated JSON keys are preserved, malformed files are left untouched, and failed writes do not change the live setting.
+- Disabling nutrition preserves player values even through deaths while disabled.
+- Extended the optional-nutrition validator to check the visual entrypoints, permission checks, server-authoritative networking, persistence ordering, corruption safety, and online-player synchronization.
+
+## 2026-12-13 Optional nutrition gameplay
+
+### Changed
+
+- Added the Core config `config/herbcraft.json` with `enable_nutrition_system: false` by default. The server setting is synchronized to clients.
+- Disabled nutrition gameplay now skips player nutrition changes/decay and effect evaluation, clears lingering Herbcraft nutrition effects/modifiers on login, and blocks the nutrition panel/debug commands. Food knowledge discovery and static nutrition profiles remain available.
+- Updated the Codex/guide copy to explain that long-term nutrition effects and the `[N]` panel are available only when enabled.
+- Added `scripts/validate_optional_nutrition_system.py`.
+
+### Validation
+
+- Optional nutrition, nutrition split/correction, cuisine immunity isolation, externalized data, external extension, language parity, and `git diff --check` validators — PASS.
+- Nutrition effects phase 8 validator — PASS.
+- Gradle compile was attempted but could not run because this sandbox has no Java/JDK installed.
+
 ## 2026-06-30 Core and Alchemy 1.1.4 version bump
 
 ### Changed

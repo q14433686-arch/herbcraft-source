@@ -108,6 +108,9 @@ It should contain exactly the current useful local release set:
 
 ### Core nutrition system
 
+- The five-dimension player nutrition gameplay is optional and defaults to off. Core creates `config/herbcraft.json`. Operators can view/toggle it through the visual Mod Menu Config screen or the in-game `Open Nutrition Settings` key (default `K`); the server verifies operator permission, persists the setting, refreshes all online players, and broadcasts the authoritative value. `/herbcraft config nutrition [on|off]` remains a fallback, as does editing `enable_nutrition_system` and restarting. The value is global per game instance/server, not per world. Turning it off pauses tracking/decay, removes active effects/modifiers, and preserves saved player values even through deaths while disabled. Static nutrition profiles remain loaded for the Ingredient Codex, food-nature bridge, and read-only APIs; knowledge-gated food nutrition tooltips remain informational.
+- When nutrition gameplay is disabled, keep food knowledge/discovery independent: eating foods can still advance the Ingredient Codex, but `NUTRITION_APPLIED` should only fire when a nutrition profile has actually been applied.
+
 Nutrition has been heavily updated in this test baseline:
 
 - Seven Herbcraft nutrition effects exist:
@@ -123,7 +126,7 @@ Nutrition has been heavily updated in this test baseline:
 - Warning states remain light/probabilistic.
 - `well_nourished` replaces the old hidden vanilla resistance reward and currently gives `+3 armor` and `+12% knockback resistance` through attributes.
 - Water bowl still has only 15% success chance; on success it clears vanilla nausea and temporarily relieves `dietary_imbalance` for 60 seconds without repairing nutrition values.
-- Debug commands exist: `/herbcraft nutrition get|set|preset ...` and require gamemaster permission.
+- Debug commands exist only while nutrition gameplay is enabled: `/herbcraft nutrition get|set|preset ...`; they require gamemaster permission.
 - Nutrition icons are generated from vanilla item textures by `scripts/generate_nutrition_effect_icons.py`.
 
 ### Ingredients chapter (食材录)
@@ -198,6 +201,7 @@ Nutrition has been heavily updated in this test baseline:
 ```bash
 JAVA_HOME=/tmp/herbcraft-jdk25/jdk-25 ./gradlew build --rerun-tasks
 python3 scripts/check_lang_diff.py
+python3 scripts/validate_optional_nutrition_system.py
 python3 scripts/validate_custom_nutrition_effects_phase8.py
 python3 scripts/validate_nutrition_correction_phase.py
 python3 scripts/validate_externalized_rules.py

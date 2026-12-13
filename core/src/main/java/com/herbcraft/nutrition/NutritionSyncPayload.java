@@ -1,5 +1,6 @@
 package com.herbcraft.nutrition;
 
+import com.herbcraft.HerbcraftConfig;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -8,7 +9,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
-public record NutritionSyncPayload(Map<String, Integer> values, int statusOrdinal) implements CustomPacketPayload {
+public record NutritionSyncPayload(boolean enabled, Map<String, Integer> values, int statusOrdinal) implements CustomPacketPayload {
    public static final Type<NutritionSyncPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("herbcraft", "nutrition_sync"));
    public static final StreamCodec<RegistryFriendlyByteBuf, NutritionSyncPayload> STREAM_CODEC =
       CustomPacketPayload.codec(NutritionSyncPayload::write, NutritionSyncPayload::read);
@@ -16,9 +17,12 @@ public record NutritionSyncPayload(Map<String, Integer> values, int statusOrdina
    public Type<NutritionSyncPayload> type() { return TYPE; }
 
    public static NutritionSyncPayload build(ServerPlayer player) {
+      if (!HerbcraftConfig.nutritionEnabled()) {
+         return new NutritionSyncPayload(false, Map.of(), 3);
+      }
       PlayerNutritionState state = NutritionManager.nutritionState(player);
       int statusCode = computeClientStatus(state, player.level().getGameTime());
-      return new NutritionSyncPayload(state.snapshot(), statusCode);
+      return new NutritionSyncPayload(true, state.snapshot(), statusCode);
    }
 
    /** Simplified status for client display: 0=starved, 1=malnourished, 2=imbalanced, 3=normal, 4=abundant, 5=balanced, 6=correcting */
@@ -47,6 +51,7 @@ public record NutritionSyncPayload(Map<String, Integer> values, int statusOrdina
    }
 
    private void write(RegistryFriendlyByteBuf buf) {
+      buf.writeBoolean(enabled);
       for (String dim : NutritionProfile.DIMENSIONS) {
          buf.writeVarInt(values.getOrDefault(dim, 0));
       }
@@ -54,11 +59,12 @@ public record NutritionSyncPayload(Map<String, Integer> values, int statusOrdina
    }
 
    private static NutritionSyncPayload read(RegistryFriendlyByteBuf buf) {
+      boolean enabled = buf.readBoolean();
       Map<String, Integer> values = new LinkedHashMap<>();
       for (String dim : NutritionProfile.DIMENSIONS) {
          values.put(dim, buf.readVarInt());
       }
       int statusOrdinal = buf.readVarInt();
-      return new NutritionSyncPayload(values, statusOrdinal);
+      return new NutritionSyncPayload(enabled, values, statusOrdinal);
    }
 }
