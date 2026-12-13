@@ -1,10 +1,10 @@
-# Extending Herbcraft 1.1.4
+# Extending Herbcraft 1.1.5
 
-This document describes the current supported data-extension surface for Herbcraft Core/Alchemy `1.1.4` and Cuisine `1.1.3` on Minecraft `26.1.2`.
+This document describes the current supported data-extension surface for Herbcraft Core `1.1.5`, Alchemy `1.1.4`, and Cuisine `1.1.3` on Minecraft `26.1.2`.
 
-> P4.1 note: the formal JSON extension contract for the `1.1.4` Core/Alchemy line is now `docs/JSON_EXTENSION_SPEC_1_1_4.md`. This file remains the practical how-to guide; the formal spec is authoritative for supported paths, schema shapes, reload boundaries, merge rules, and client sync expectations.
+> P4.1 note: the formal JSON extension contract for the Core `1.1.5` line is `docs/JSON_EXTENSION_SPEC_1_1_5.md`. This file remains the practical how-to guide; the formal spec is authoritative for supported paths, schema shapes, reload boundaries, merge rules, and client sync expectations. The version bump and nutrition GUI do not change the JSON extension surface.
 >
-> For a shorter addon-author decision tree, read `docs/ADDON_AUTHOR_QUICKSTART_1_1_3.md`.
+> For a shorter addon-author decision tree, read `docs/ADDON_AUTHOR_QUICKSTART_1_1_5.md`.
 
 Herbcraft is increasingly data-driven, but not every internal ID is meant to be configurable. Stable registry IDs, component IDs, packet IDs, and recipe serializer IDs should be treated as code-level API, not pack-level configuration.
 

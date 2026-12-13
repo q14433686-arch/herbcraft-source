@@ -4,9 +4,9 @@ This is the short authoritative anchor for the current Herbcraft working state. 
 
 ## Current baseline
 
-- Local baseline directory: `release_output/herbcraft_test_20260614_review/`
+- Local baseline directory: `release_output/herbcraft_test_20260614_review/` (source-only archive staged; release JARs not staged)
 - Source archive: `release_output/herbcraft_test_20260614_review/herbcraft-source-current-20260614.zip`
-- Current release/test version: Core/Alchemy `1.1.4`; Cuisine `1.1.3`
+- Current release/test versions: Core `1.1.5`; Alchemy `1.1.4`; Cuisine `1.1.3`
 - Minecraft: `26.1.2`
 - Fabric Loader: `0.19.3+`
 - Fabric API: `0.151.0+26.1.2+`
@@ -14,11 +14,18 @@ This is the short authoritative anchor for the current Herbcraft working state. 
 - Gradle Wrapper: `9.4.1`
 - Loom: `1.16-SNAPSHOT` resolving as `1.16.3`
 
-## Current output files
+## Latest version change — 2026-12-13 Core 1.1.5
 
-The current local output set should contain:
+- Bumped Core `herbcraft` from `1.1.4` to `1.1.5` for the visual nutrition settings GUI. Alchemy remains `1.1.4` with Core minimum `>=1.1.4`; Cuisine remains `1.1.3`.
+- Alchemy and Cuisine versions and module metadata remain unchanged in this pass.
+- This release version includes the merged optional nutrition settings GUI; its default-off behavior, server-side permission checks, persistence, and client synchronization are unchanged.
+- Updated explicit per-module Gradle versions, Core Fabric metadata, module-version checks, Core JAR expectation, and current release-facing documentation. Detailed note: `docs/reports/VERSION_BUMP_CORE_1_1_5_20261213.md`.
 
-- `herbcraft-1.1.4.jar`
+## Expected release artifact names
+
+When locally packaged, the output set should contain:
+
+- `herbcraft-1.1.5.jar`
 - `herbcraft-alchemy-1.1.4.jar`
 - `herbcraft-cuisine-1.1.3.jar`
 - `herbcraft-source-current-20260614.zip`
@@ -27,7 +34,7 @@ Additional local test artifact:
 
 - `herbcraft-p4-runtime-test-datapack-20260617.zip` — datapack for validating reload-safe P4 metadata integration; not a public release file.
 
-`release_output/` is local/publishing-only and git-ignored. Public jars should be uploaded through GitHub Releases, not committed to the source repository. Do not use a directory literally named `output/`, because platform snapshots exclude it.
+`release_output/` is local/publishing-only and git-ignored. The source-only archive is refreshed, but no release JARs are staged. Source/resource checks pass; Java 25 build and built-JAR verification remain unrun because this environment has no Java executable. Public jars should be uploaded through GitHub Releases, not committed to the source repository. Do not use a directory literally named `output/`, because platform snapshots exclude it.
 
 ## Environment/cache notes
 
@@ -63,10 +70,10 @@ Follow-up JEI fix: after REI exact matching was confirmed and JEI still overmatc
 
 ### Versioning
 
-- `build.gradle` sets Core/Alchemy subproject versions to `1.1.4` and Cuisine to `1.1.3`.
-- Core `fabric.mod.json` version is `1.1.4`.
-- Alchemy `fabric.mod.json` version is `1.1.4` and depends on `herbcraft >=1.1.4`.
-- Cuisine `fabric.mod.json` version is `1.1.3` and depends on `herbcraft >=1.1.3`.
+- `build.gradle` sets Core to `1.1.5`, Alchemy to `1.1.4`, and Cuisine to `1.1.3`.
+- Core `fabric.mod.json` version is `1.1.5`.
+- Alchemy `fabric.mod.json` version remains `1.1.4` and depends on `herbcraft >=1.1.4`; this minimum is compatible with Core `1.1.5`.
+- Cuisine `fabric.mod.json` version is `1.1.3` and depends on `herbcraft >=1.1.3`; it remains compatible with Core `1.1.5`.
 
 ### Core
 
@@ -272,6 +279,14 @@ At the end of every future turn that changes the project, update this file with:
 4. Any new remaining risks.
 
 If this file is not updated after a modifying turn, the next agent may anchor to stale state. That is considered a serious workflow error.
+
+## Last updated
+
+- Date: 2026-12-13
+- Change: Bumped Core (`herbcraft`) only from `1.1.4` to `1.1.5` for the visual nutrition settings GUI. Alchemy remains `1.1.4` with its minimum Core dependency `>=1.1.4`; Cuisine remains `1.1.3`. Report: `docs/reports/VERSION_BUMP_CORE_1_1_5_20261213.md`.
+- Output: Refreshed the source-only archive at `release_output/herbcraft_test_20260614_review/herbcraft-source-current-20260614.zip`; no release JARs were rebuilt or staged because this workspace has no Java executable.
+- Validations: `scripts/check_module_versions.py` and the full `scripts/run_ci_checks.sh --source` suite passed; metadata/language JSON parsing and `git diff --check` passed.
+- Remaining risks: Java 25 clean build, built-JAR inspection, and client smoke test remain outstanding.
 
 ## Last updated
 

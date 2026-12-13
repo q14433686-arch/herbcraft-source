@@ -1,16 +1,16 @@
 # PROJECT_STATE
 
-This file records the current repository/source state. It has been updated for the 2026-06-30 Core/Alchemy 1.1.4 version-only bump; detailed current truth remains in CURRENT_BASELINE.md. Treat older reports as historical unless verified against `CURRENT_BASELINE.md`, `docs/DOCUMENTATION_INDEX.md`, and current source.
+This file records the current repository/source state. It has been updated for the 2026-12-13 Core-only 1.1.5 version bump; detailed current truth remains in CURRENT_BASELINE.md. Treat older reports as historical unless verified against `CURRENT_BASELINE.md`, `docs/DOCUMENTATION_INDEX.md`, and current source.
 
 ## Versions and baseline
 
-| Module | Mod ID | Current built jar name |
+| Module | Mod ID | Release JAR name (after build) |
 |---|---|---|
-| core | `herbcraft` | `herbcraft-1.1.4.jar` |
+| core | `herbcraft` | `herbcraft-1.1.5.jar` |
 | alchemy | `herbcraft_alchemy` | `herbcraft-alchemy-1.1.4.jar` |
 | cuisine | `herbcraft_cuisine` | `herbcraft-cuisine-1.1.3.jar` |
 
-The current packaged line intentionally bumps Core and Alchemy to `1.1.4` while keeping Cuisine at `1.1.3`. The current output baseline is:
+The current module versions are Core `1.1.5`, Alchemy `1.1.4`, and Cuisine `1.1.3`. Only Core is bumped for the nutrition settings GUI. The local release-output directory convention is:
 
 ```text
 release_output/herbcraft_test_20260614_review/
@@ -18,12 +18,12 @@ release_output/herbcraft_test_20260614_review/
 
 with:
 
-- `herbcraft-1.1.4.jar`
+- `herbcraft-1.1.5.jar`
 - `herbcraft-alchemy-1.1.4.jar`
 - `herbcraft-cuisine-1.1.3.jar`
 - `herbcraft-source-current-20260614.zip`
 
-`release_output/` is local/publishing-only and git-ignored. Use it for local jar/source-zip staging, then upload public jars via GitHub Releases rather than committing them.
+This fresh workspace currently stages only the source archive under `release_output/`; release JARs are not built or staged. Source/resource validation passes, but the Java 25 build and built-JAR verification are pending because no Java executable is installed here. `release_output/` is local/publishing-only and git-ignored. Use it for local jar/source-zip staging, then upload public jars via GitHub Releases rather than committing them.
 
 ## Locked environment
 

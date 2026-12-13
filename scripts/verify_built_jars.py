@@ -2,7 +2,7 @@
 import json, struct, sys, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-CORE_VERSION = '1.1.4'
+CORE_VERSION = '1.1.5'
 ALCHEMY_VERSION = '1.1.4'
 CUISINE_VERSION = '1.1.3'
 JARS = {
@@ -206,7 +206,7 @@ for rel, spec in JARS.items():
             if 'modmenu' not in mod.get('suggests', {}):
                 errs.append(f'{rel}: missing optional Mod Menu suggestion')
         if spec['id'] == 'herbcraft_alchemy':
-            expected_core_dep = f'>={CORE_VERSION}'
+            expected_core_dep = '>=1.1.4'
             if mod.get('depends',{}).get('herbcraft') != expected_core_dep:
                 errs.append(f'{rel}: alchemy must depend on herbcraft {expected_core_dep}')
         if spec['id'] == 'herbcraft_cuisine':

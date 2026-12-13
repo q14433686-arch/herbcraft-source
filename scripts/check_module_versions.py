@@ -14,7 +14,8 @@ MODULES = {
     "cuisine": "herbcraft_cuisine",
 }
 BUILD_VERSION_PATTERN = re.compile(
-    r"version\s*=\s*project\.name\s*==\s*'cuisine'\s*\?\s*'([^']+)'\s*:\s*'([^']+)'"
+    r"version\s*=\s*\[\s*'core'\s*:\s*'([^']+)'\s*,\s*'alchemy'\s*:\s*'([^']+)'\s*,\s*'cuisine'\s*:\s*'([^']+)'\s*,?\s*\]\s*\[\s*project\.name\s*\]",
+    re.DOTALL,
 )
 
 
@@ -38,10 +39,10 @@ def main() -> int:
         print("FAIL - could not find the module version expression in build.gradle")
         return 1
 
-    cuisine_version, shared_version = version_match.groups()
+    core_version, alchemy_version, cuisine_version = version_match.groups()
     expected_versions = {
-        "core": shared_version,
-        "alchemy": shared_version,
+        "core": core_version,
+        "alchemy": alchemy_version,
         "cuisine": cuisine_version,
     }
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -84,11 +85,17 @@ def main() -> int:
     alchemy_metadata = json.loads(
         (ROOT / "alchemy/src/main/resources/fabric.mod.json").read_text(encoding="utf-8")
     )
-    require(
-        alchemy_metadata.get("depends", {}).get("herbcraft") == f">={expected_versions['core']}",
-        "Alchemy's declared Core minimum must match the current Core version",
-        errors,
-    )
+    alchemy_minimum = alchemy_metadata.get("depends", {}).get("herbcraft", "")
+    require(alchemy_minimum.startswith(">="), "Alchemy must declare a minimum Core dependency", errors)
+    if alchemy_minimum.startswith(">="):
+        try:
+            require(
+                version_tuple(alchemy_minimum[2:]) <= version_tuple(expected_versions["core"]),
+                "Alchemy's Core minimum cannot be newer than the current Core version",
+                errors,
+            )
+        except ValueError as error:
+            errors.append(str(error))
 
     cuisine_metadata = json.loads(
         (ROOT / "cuisine/src/main/resources/fabric.mod.json").read_text(encoding="utf-8")
