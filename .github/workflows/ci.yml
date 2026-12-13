@@ -65,7 +65,27 @@ jobs:
         run: python -m pip install -r scripts/requirements-ci.txt
 
       - name: Build all modules
-        run: ./gradlew --no-daemon clean build
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon clean build > gradle-build.log 2>&1
+          build_status=$?
+          cat gradle-build.log
+          if [[ $build_status -ne 0 ]]; then
+            {
+              echo "### Gradle build failed"
+              echo '```text'
+              tail -n 100 gradle-build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            while IFS= read -r line; do
+              safe_line=${line//'%'/'%25'}
+              safe_line=${safe_line//$'\r'/'%0D'}
+              safe_line=${safe_line//$'\n'/'%0A'}
+              printf '::error title=Gradle build output::%s\n' "$safe_line"
+            done < <(tail -n 100 gradle-build.log)
+            exit "$build_status"
+          fi
 
       - name: Verify built mod jars
         run: python scripts/verify_built_jars.py
@@ -82,6 +102,7 @@ jobs:
             core/build/libs/*.jar
             alchemy/build/libs/*.jar
             cuisine/build/libs/*.jar
+            gradle-build.log
             core/build/reports/**
             alchemy/build/reports/**
             cuisine/build/reports/**
