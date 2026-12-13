@@ -83,6 +83,8 @@ Follow-up JEI fix: after REI exact matching was confirmed and JEI still overmatc
 
 ### Nutrition current state
 
+- Player-facing five-dimension nutrition gameplay is optional and defaults to off. Core writes `config/herbcraft.json`; set `enable_nutrition_system` to `true` and restart Minecraft (single-player) or the dedicated server. The server syncs this choice to clients. Disabled gameplay pauses nutrition tracking/decay and removes active nutrition effects without itself clearing saved values (existing death-reset behavior still applies); profiles stay loaded for the Ingredient Codex, food-nature pharmacology, and addon APIs; knowledge-gated food nutrition tooltips remain informational.
+
 Seven Herbcraft nutrition effects exist:
 
 - `herbcraft:grain_deficiency` / 谷气亏虚 / block break speed reduction.
@@ -190,6 +192,7 @@ Run these after meaningful changes:
 ```bash
 JAVA_HOME=/tmp/herbcraft-jdk25/jdk-25 ./gradlew build --rerun-tasks
 python3 scripts/check_lang_diff.py
+python3 scripts/validate_optional_nutrition_system.py
 python3 scripts/validate_custom_nutrition_effects_phase8.py
 python3 scripts/validate_nutrition_correction_phase.py
 python3 scripts/validate_externalized_rules.py

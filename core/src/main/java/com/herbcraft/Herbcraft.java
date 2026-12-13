@@ -26,6 +26,7 @@ public final class Herbcraft implements ModInitializer {
    public static final int SHORT_USE_THROW_THRESHOLD_TICKS = 6;
 
    public void onInitialize() {
+      HerbcraftConfig.initialize();
       HerbcraftDataBootstrap.initialize();
       HerbcraftKnowledgeBootstrap.initialize();
       HerbcraftNetworkingBootstrap.initialize();

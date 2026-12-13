@@ -1,5 +1,6 @@
 package com.herbcraft.nutrition;
 
+import com.herbcraft.HerbcraftConfig;
 import com.herbcraft.effect.HerbcraftMobEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -18,6 +19,9 @@ public final class NutritionRuntimeService {
    }
 
    public static void tick(ServerPlayer player, long gameTime) {
+      if (!HerbcraftConfig.nutritionEnabled()) {
+         return;
+      }
       cleanupReliefMap(gameTime);
       PlayerNutritionState state = NutritionManager.nutritionState(player);
       boolean decayed = state.tickDecay(gameTime);
@@ -31,16 +35,28 @@ public final class NutritionRuntimeService {
    }
 
    public static void onLogin(ServerPlayer player) {
+      if (!HerbcraftConfig.nutritionEnabled()) {
+         clearDisabledNutritionState(player);
+         NutritionManager.syncToClient(player);
+         return;
+      }
       evaluateAndApply(player, NutritionManager.nutritionState(player));
       NutritionManager.syncToClient(player);
    }
 
    public static void onDeath(ServerPlayer player) {
+      if (!HerbcraftConfig.nutritionEnabled()) {
+         clearDisabledNutritionState(player);
+         return;
+      }
       NutritionManager.nutritionState(player).resetOnDeath();
       NutritionEffectApplicator.removeAllModifiers(player);
    }
 
    public static void relieveDietaryImbalance(ServerPlayer player) {
+      if (!HerbcraftConfig.nutritionEnabled()) {
+         return;
+      }
       long now = player.level().getGameTime();
       DIETARY_IMBALANCE_RELIEF_UNTIL.put(player.getUUID(), now + com.herbcraft.effect.NutritionEffectRules.current().timing.dietaryImbalanceReliefTicks());
       player.removeEffect(HerbcraftMobEffects.DIETARY_IMBALANCE);
@@ -51,6 +67,10 @@ public final class NutritionRuntimeService {
    }
 
    public static void evaluateAndApply(ServerPlayer player, PlayerNutritionState state) {
+      if (!HerbcraftConfig.nutritionEnabled()) {
+         clearDisabledNutritionState(player);
+         return;
+      }
       NutritionRules rules = NutritionRules.current();
       long gameTime = player.level().getGameTime();
       int sustainedTicks = NutritionEffectApplicator.sustainedEffectTicks(rules);
@@ -116,6 +136,12 @@ public final class NutritionRuntimeService {
       }
       NutritionEffectApplicator.applyBalancedModifier(player, balanced);
       NutritionManager.syncToClient(player);
+   }
+
+   private static void clearDisabledNutritionState(ServerPlayer player) {
+      DIETARY_IMBALANCE_RELIEF_UNTIL.remove(player.getUUID());
+      NutritionEffectApplicator.clearNutritionEffects(player);
+      NutritionEffectApplicator.removeAllModifiers(player);
    }
 
    private static boolean isDietaryImbalanceRelieved(ServerPlayer player) {

@@ -30,6 +30,18 @@ This repository is a three-module Gradle project:
 2. **Information is earned.** Unknown Codex entries, hidden recipes, Jade/tooltip hints, and recipe hints must not spoil full information too early.
 3. **Data first, code second.** Core herb values live in `data/herbcraft/herbs.json`; raw herb probabilistic food restoration uses optional `food_rolls`; recipes, trades, tags, loot, guides, hints, pharmacology rules, and language should stay data-driven unless behavior truly needs Java.
 
+## Optional nutrition gameplay
+
+The five-dimension player nutrition gameplay in Core is **off by default**. On first launch, Core creates `config/herbcraft.json` with:
+
+```json
+{
+  "enable_nutrition_system": false
+}
+```
+
+Set `enable_nutrition_system` to `true` and restart Minecraft (single-player) or the dedicated server to enable food tracking, nutrition decay/effects, and the `N` nutrition panel. The server setting is synchronized to clients, so multiplayer clients do not need a matching local config. Turning the gameplay off does not by itself clear saved nutrition values; it pauses tracking/decay and removes active Herbcraft nutrition effects. Existing death-reset behavior still applies. Static nutrition profiles remain loaded for the Ingredient Codex, food-nature compatibility, and addon APIs; knowledge-gated food nutrition tooltips remain informational.
+
 ## Optional compatibility
 
 - **Jade**: optional knowledge-gated overlays for herbs/items/blocks.

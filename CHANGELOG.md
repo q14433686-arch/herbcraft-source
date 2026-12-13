@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026-12-13 Optional nutrition gameplay
+
+### Changed
+
+- Added the Core config `config/herbcraft.json` with `enable_nutrition_system: false` by default. The server setting is synchronized to clients.
+- Disabled nutrition gameplay now skips player nutrition changes/decay and effect evaluation, clears lingering Herbcraft nutrition effects/modifiers on login, and blocks the nutrition panel/debug commands. Food knowledge discovery and static nutrition profiles remain available.
+- Updated the Codex/guide copy to explain that long-term nutrition effects and the `[N]` panel are available only when enabled.
+- Added `scripts/validate_optional_nutrition_system.py`.
+
+### Validation
+
+- Optional nutrition, nutrition split/correction, cuisine immunity isolation, externalized data, external extension, language parity, and `git diff --check` validators — PASS.
+- Nutrition effects phase 8 validator — PASS.
+- Gradle compile was attempted but could not run because this sandbox has no Java/JDK installed.
+
 ## 2026-06-30 Core and Alchemy 1.1.4 version bump
 
 ### Changed
