@@ -1,52 +1,44 @@
 # NEXT_TASK
 
-## Current handoff note: Minecraft 26.2 Fabric port validation
+## Current handoff note: mainline Core 1.1.5 synced into the 26.2 line
 
-On 2026-07-19 the initial 26.2 Fabric port was applied. The detailed report is `docs/reports/PORTING_26_2_FABRIC_20260719.md`; the investigation notes are `reference_cache/26_2_porting_notes.md`.
+On 2026-12-13 the mainline `herbcraft-source-26.1.2` work (PR #1 external herb-nature guard, PR #2 optional nutrition + settings GUI + CI, PR #3 Core 1.1.5) was merged into the Minecraft `26.2` line. Report: `docs/reports/SYNC_MAINLINE_1_1_5_INTO_26_2_20261213.md`.
 
 Completed in this pass:
 
-- Minecraft `26.1.2` -> `26.2`;
-- Fabric API `0.151.0+26.1.2` -> `0.155.2+26.2`;
-- Loom `1.16-SNAPSHOT` -> `1.17-SNAPSHOT`;
-- Gradle Wrapper `9.4.1` -> `9.5.1`;
-- kept Fabric Loader `0.19.3` and Java `25`;
-- updated 26.2 Jade/JEI/REI/Architectury development dependencies;
-- migrated Core GUI screen management to `Minecraft.gui`;
-- updated active docs, examples, and texture validator/generator references.
-
-Static checks passed: language parity, trade tags, recipe isolation, and viewer source validation.
-
-Windows feedback fixed the first 26.2 compiler error: the eight Alchemy calls to the old `MobEffect.isInstantenous()` name now use `isInstantaneous()`.
+- Core `herbcraft` `1.1.4` -> `1.1.5`; Alchemy stays `1.1.4`; Cuisine stays `1.1.3`;
+- 26.2 toolchain kept: Minecraft `26.2`, Fabric API `0.155.2+26.2`, Loom `1.17-SNAPSHOT`, Gradle `9.5.1`, Jade `26.2.1+fabric`; Mod Menu `18.1.0-beta.2` added as an optional compile-only dependency;
+- merged client code re-applied to the 26.2 `Minecraft.gui` screen API; GLFW key constants kept (26.2 still ships GLFW);
+- CI workflow + validator runner scripts ported unchanged.
 
 ### Required validation
 
-1. Provide a working Java 25 executable and run `:core:compileJava`, `:alchemy:compileJava`, and `:cuisine:compileJava`.
-2. Run the full Gradle build and inspect any JEI/REI API errors.
-3. Start a dedicated server and client; check all Mixin targets and resource/data loading.
-4. Open/close the Codex and Nutrition panel, then test Jade/JEI/REI with the exact 26.2 versions.
-5. Refresh release output only after the 26.2 build and smoke test pass.
+1. Java 25 `./gradlew build` (CI runs it; the sandbox has no JDK).
+2. Client: Mod Menu Config entry and `K` open the nutrition settings screen; `N` still opens the panel only when nutrition is enabled; operators can toggle, non-operators are read-only.
+3. Confirm the panel/key are inert while nutrition is disabled and that saved nutrition values survive a disabled period and a death.
+4. Then rerun the outstanding 26.2 port checks (server + client smoke, Jade/JEI/REI at 26.2 versions).
 
-## Current handoff note: Core/Alchemy 1.1.4 version bump
+## Handoff note: Core 1.1.5 version bump (mainline)
 
-On 2026-06-30 the Core and Alchemy modules were bumped to `1.1.4` while Cuisine intentionally remains `1.1.3`. The detailed report is `docs/reports/VERSION_BUMP_CORE_ALCHEMY_1_1_4_20260630.md`.
+On 2026-12-13 Core alone was bumped from `1.1.4` to `1.1.5` for the visual nutrition settings GUI merged in PR #2. Alchemy remains `1.1.4` with its existing Core minimum `>=1.1.4`; Cuisine remains `1.1.3`. The detailed report is `docs/reports/VERSION_BUMP_CORE_1_1_5_20261213.md`.
 
 Completed in this pass:
 
-- Core `herbcraft`: `1.1.3` -> `1.1.4`;
-- Alchemy `herbcraft_alchemy`: `1.1.3` -> `1.1.4`;
-- Alchemy dependency on Core: `>=1.1.4`;
+- Core `herbcraft`: `1.1.4` -> `1.1.5`;
+- Alchemy `herbcraft_alchemy`: remains `1.1.4`, no Alchemy feature/version change;
 - Cuisine `herbcraft_cuisine`: remains `1.1.3`;
-- built-jar verifier now supports per-module version expectations;
-- current release-facing docs and source archive were refreshed.
+- Gradle now declares per-module versions explicitly; Core metadata, JAR expectations, version validation, and current Core release-facing documentation are updated.
 
-This was a version/documentation/package pass only. No intentional gameplay, JSON balance, recipe, trade, loot, advancement, lang, texture, or model behavior changed.
+The Core version metadata bump itself does not change gameplay/data behavior. The existing Alchemy minimum Core dependency remains `>=1.1.4`, so it permits Core `1.1.5` without an Alchemy release bump.
 
-### Client-only follow-up
+### Validation and follow-up
 
-1. Boot with the refreshed jars and confirm the mod list shows Core `1.1.4`, Alchemy `1.1.4`, and Cuisine `1.1.3`.
-2. Confirm Alchemy accepts Core `1.1.4` and Cuisine still works against Core `1.1.4`.
-3. Continue the already pending gameplay/client checks from the previous Alchemy trade/loot/potion-arrow and JEI/REI work.
+- Full source/resource validation suite and module-version consistency — PASS.
+- Fabric metadata/language JSON parsing and `git diff --check` — PASS.
+- Source-only archive `release_output/herbcraft_test_20260614_review/herbcraft-source-current-20260614.zip` was refreshed; no release JARs are staged.
+- Java 25 build and built-JAR verification remain outstanding because this workspace has no Java executable or built JARs.
+- In-game, verify the Mod Menu Config entry and `Open Nutrition Settings` key, and that server operators can toggle nutrition while non-operators remain read-only.
+- After Java 25 is available, build all modules and verify Core `1.1.5`, Alchemy `1.1.4`, and Cuisine `1.1.3` metadata and compatibility.
 
 ## Current handoff note: Alchemy trade/loot/potion-arrow adaptation implemented
 
@@ -476,5 +468,5 @@ Hardcore mod direction (confirmed by author):
 - Validators in `CURRENT_BASELINE.md` pass, including `python3 scripts/validate_raw_herb_food_balance.py`.
 - Client sanity pass has no visible blocker.
 - Any new report is included in `herbcraft-source-current-20260614.zip`.
-- `release_output/herbcraft_test_20260614_review/` contains current Core/Alchemy `1.1.4` jars, Cuisine `1.1.3` jar, and source zip, with the source zip still named `herbcraft-source-current-20260614.zip`.
+- `release_output/herbcraft_test_20260614_review/` is expected to contain Core `1.1.5`, Alchemy `1.1.4`, and Cuisine `1.1.3` jars, and source zip, with the source zip still named `herbcraft-source-current-20260614.zip`.
 - `CURRENT_BASELINE.md` is updated after any further modifying turn.

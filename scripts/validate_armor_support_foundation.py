@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json, sys, zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
 def require(c,m):
@@ -55,7 +56,7 @@ for lang in ['en_us','zh_cn']:
 verify=read('scripts/verify_built_jars.py')
 for token in ['ArmorSupportRules.class','ArmorSupportSmithingRecipe.class','armor_support_rules.json','armor_support_apply.json','armor_support_refine.json']:
     require(token in verify, f'verify_built_jars should check {token}')
-jar=ROOT/'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar=built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z: names=set(z.namelist())
     for n in ['com/herbcraft/alchemy/armor/ArmorSupportRules.class','com/herbcraft/alchemy/armor/ArmorSupportSmithingRecipe.class','data/herbcraft_alchemy/armor_support_rules.json','data/herbcraft/recipe/armor_support_apply.json','data/herbcraft/recipe/armor_support_refine.json']:

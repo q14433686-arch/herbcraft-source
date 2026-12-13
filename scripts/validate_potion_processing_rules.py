@@ -3,6 +3,7 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+from ci_validation_utils import built_mod_jar
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -130,7 +131,7 @@ for lang in ['en_us', 'zh_cn']:
     ]:
         require(key in lang_data, f'missing {lang} lang key {key}')
 
-jar = ROOT / 'alchemy/build/libs/herbcraft-alchemy-1.1.3.jar'
+jar = built_mod_jar(ROOT, 'alchemy')
 if jar.exists():
     with zipfile.ZipFile(jar) as z:
         names = set(z.namelist())

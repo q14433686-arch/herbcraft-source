@@ -5,6 +5,7 @@ import java.util.Map;
 public final class NutritionClientCache {
    private static Map<String, Integer> values = Map.of();
    private static int statusCode = 3; // 0=starved,1=malnourished,2=imbalanced,3=normal,4=abundant,5=balanced,6=correcting
+   private static boolean enabled;
 
    private static final String[] STATUS_KEYS = {
       "nutrition.herbcraft.state.starved",
@@ -18,11 +19,24 @@ public final class NutritionClientCache {
 
    private NutritionClientCache() {}
 
-   public static void update(Map<String, Integer> newValues, int code) {
-      values = Map.copyOf(newValues);
-      statusCode = code;
+   public static void update(boolean serverEnabled, Map<String, Integer> newValues, int code) {
+      enabled = serverEnabled;
+      if (serverEnabled) {
+         values = Map.copyOf(newValues);
+         statusCode = code;
+      } else {
+         values = Map.of();
+         statusCode = 3;
+      }
    }
 
+   public static void clear() {
+      enabled = false;
+      values = Map.of();
+      statusCode = 3;
+   }
+
+   public static boolean isEnabled() { return enabled; }
    public static int get(String dim) { return values.getOrDefault(dim, 0); }
    public static int statusCode() { return statusCode; }
    public static String statusTranslationKey() {
