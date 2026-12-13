@@ -38,7 +38,7 @@ public final class HerbcraftCoreClient implements ClientModInitializer {
    );
    private static final KeyMapping OPEN_NUTRITION_CONFIG = new KeyMapping(
       "key.herbcraft.open_nutrition_config",
-      InputConstants.Type.KEYSYM,
+      InputConstants.Type.KEYBOARD,
       InputConstants.KEY_K,
       HERBCRAFT_CATEGORY
    );

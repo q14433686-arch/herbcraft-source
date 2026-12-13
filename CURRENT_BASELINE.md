@@ -2,6 +2,10 @@
 
 This is the short authoritative anchor for the current Herbcraft working state. Every future agent turn that changes source, resources, docs, scripts, validation rules, versions, or release outputs must update this file before reporting completion.
 
+## CI follow-up — 2026-12-13
+
+First 26.3 sync CI compile failed because the new nutrition config key used the removed `KEYSYM` input type. Use the 26.3 `KEYBOARD` type, matching the existing nutrition key. Full CI and smoke results are pending rerun.
+
 ## Latest source-change note — 2026-12-13: sync 26.2 into 26.3
 
 Merged 26.2 through `9af35b4`: Core 1.1.5, optional nutrition settings and GUI,
